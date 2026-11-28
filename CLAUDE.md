@@ -93,7 +93,7 @@ dotnet publish src/InfraLauncher.App -c Release -r win-x64 --self-contained \
   -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=true -p:DebugType=none -o publish
 ```
 
-- テストは127件。PowerShellのスクリプトはLinuxのpwshで構文と一部の動作を確かめられる。署名の鍵はDPAPIを使うので、Linuxでは環境変数 `INFRA_SIGNING_INSECURE_TEST=1` を付けて試す（テスト専用）。
+- テストは136件。PowerShellのスクリプトはLinuxのpwshで構文と一部の動作を確かめられる。署名の鍵はDPAPIを使うので、Linuxでは環境変数 `INFRA_SIGNING_INSECURE_TEST=1` を付けて試す（テスト専用）。
 - 配るzipは2つに分けている（アップロードの上限30MiBを超えるため）。`simutrans_Launcher.zip` はランチャーのexeと遊ぶ人向けの説明、`simutrans_ServerTools.zip` は server-setup 一式（管理ツールのexeを含む）と管理者向けの説明と manifest。
 - zipはPythonの zipfile で作り、日本語のファイル名にUTF-8のフラグ（0x800）を立てる。付けないとWindowsで文字化けする。手順は `dist/build-zips.py`（`python3 -I dist/build-zips.py <exeのフォルダ> <出力先>`）。zipに入れる「はじめにお読みください.md」は `dist/readme-*.md`。
 
@@ -107,6 +107,13 @@ dotnet publish src/InfraLauncher.App -c Release -r win-x64 --self-contained \
 - 「保存して署名」のあとにサーバーの選択が外れること
 - Rename-ServerList.ps1 が、すでにランダムな文字の付いたpaksetの公開フォルダも新しい名前に変えること。そのあと友人のランチャーがpaksetを落とし直さないこと
 - 鍵を作り直すときの `[NullString]::Value` の修正と、以前の版が残した鍵の写しを消す処理
+
+Fableによる差分レビュー
+
+- レビューは Fable のエージェント1人に、前回のレビューからの差分（.md を除く）だけを渡して頼む。直すのは Opus（このセッションのモデル）で行い、Fable はレビューだけにする。
+- 2026-11-28 に b641269..3fa168b をレビューした。直したのは、追加で配るものだけが違う本体フォルダの版の名前の重なり、読めないサーバーリストがあるときの片付け、旧 engine-files.json の extra が移す先なしに消えること、追加フォルダの中の .dll などの公開、フォルダ名の6文字へのポートの混入、以前の本体フォルダからの simuconf.tab の引き継ぎ、画面とスクリプトの古い文言。
+- 残したもの（低）は、追加で配るものだけを変えて公開したとき、署名し終わるまでの短い間、公開中のサーバーリストと index.json が合わないこと。
+- 次のレビューの起点は、このレビューの直しを入れたコミット（git log で「Fableのレビュー」を含むもの）。次は、Windowsでの片付けと引き継ぎ（C:\Games を作れない端末を含む）と、Write-DistWebConfig の出力を見てもらう。
 
 そのほか
 

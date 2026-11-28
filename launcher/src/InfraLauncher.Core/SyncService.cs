@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Security.Cryptography;
 using InfraLauncher.Core.Models;
 
@@ -174,6 +174,60 @@ public sealed class SyncService(InstallLayout layout, HttpClient http)
     }
 
     /// <summary>
+    /// 本体を新しいフォルダに入れるとき、以前の版が使っていたフォルダから config/simuconf.tab を写す（書き換えた設定を引き継ぐため）。
+    /// 以前のフォルダは、同じサーバーで配信元の文字だけが違うフォルダ（id-6文字）か、版ごとに分けていたころのフォルダ（名前の最後が8文字の16進）。
+    /// 写すのは、新しいフォルダにまだ simuconf.tab がなく、ランチャーが入れた記録もないときだけ。ほかのファイルは、同期で手元の同じファイルを使い回す。
+    /// </summary>
+    private void CarryOverSettings(string targetDir, string? exePath)
+    {
+        try
+        {
+            var target = Path.TrimEndingDirectorySeparator(Path.GetFullPath(targetDir));
+            var dest = Path.Combine(target, "config", "simuconf.tab");
+            var state = InstalledState.Load(layout);
+            if (File.Exists(dest) || state.Get(target) is not null)
+            {
+                return;
+            }
+            var name = Path.GetFileName(target);
+            var serverPrefix = OldFolderPattern.SameServer.IsMatch(name) ? name[..^6] : null;
+            var exeName = exePath is null ? null : Path.GetFileName(exePath);
+            var found = state.Items
+                .Where(kv => !kv.Key.Equals(target, StringComparison.OrdinalIgnoreCase)
+                    && kv.Value.Files?.Keys.Any(k => !k.Contains('/') && k.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) == true)
+                .Select(kv => (Dir: kv.Key, Record: kv.Value, Name: Path.GetFileName(Path.TrimEndingDirectorySeparator(kv.Key))))
+                .Select(c => (c.Dir, c.Record, Rank:
+                    serverPrefix is not null && OldFolderPattern.SameServer.IsMatch(c.Name) && c.Name[..^6].Equals(serverPrefix, StringComparison.OrdinalIgnoreCase) ? 0
+                    : OldFolderPattern.Revision.IsMatch(c.Name) && exeName is not null && c.Record.Files!.ContainsKey(exeName) ? 1
+                    : OldFolderPattern.Revision.IsMatch(c.Name) ? 2 : -1))
+                .Where(c => c.Rank >= 0 && File.Exists(Path.Combine(c.Dir, "config", "simuconf.tab")))
+                .OrderBy(c => c.Rank).ThenByDescending(c => c.Record.InstalledAt)
+                .Select(c => c.Dir)
+                .FirstOrDefault();
+            if (found is null)
+            {
+                return;
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+            File.Copy(Path.Combine(found, "config", "simuconf.tab"), dest, overwrite: false);
+            SyncLog.Write($"以前の本体のフォルダから設定を引き継ぎました: {found} → {target}（config/simuconf.tab）");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // 引き継げなくても同期は続ける（既定の設定で始まるだけ）
+            SyncLog.Write($"以前の本体のフォルダから設定を引き継げませんでした: {e.Message}");
+        }
+    }
+
+    private static class OldFolderPattern
+    {
+        /// <summary>サーバーごとのフォルダ（id-配信元から作った6文字）。</summary>
+        public static readonly System.Text.RegularExpressions.Regex SameServer = new("-[0-9a-f]{6}$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        /// <summary>版ごとに分けていたころのフォルダ（版の名前の最後に、中身から作った8文字）。</summary>
+        public static readonly System.Text.RegularExpressions.Regex Revision = new("-[0-9a-f]{8}$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    }
+
+    /// <summary>
     /// 残骸を片付ける。消されたフォルダの記録と、長いあいだ使われていない一時ファイル（ダウンロード途中のもの、取得済みのファイル一覧）を捨てる。
     /// </summary>
     private void CleanUp()
@@ -312,6 +366,10 @@ public sealed class SyncService(InstallLayout layout, HttpClient http)
         {
             if (item.Method == SyncMethod.FileIndex)
             {
+                if (item.Kind == SyncItemKind.Engine)
+                {
+                    CarryOverSettings(item.TargetDir, item.ExePath);
+                }
                 // 照合は軽いので毎回行い、手元で消えたり書き換わったりしたファイルも直す
                 summary = summary.Add(await _fileIndex.SyncAsync(item, progress, ct));
                 continue;

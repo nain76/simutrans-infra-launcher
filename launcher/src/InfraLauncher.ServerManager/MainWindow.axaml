@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:admin="using:InfraLauncher.Core.Admin"
         xmlns:local="using:InfraLauncher.ServerManager"
@@ -156,7 +156,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
               <Button Content="一覧を読み込み直す" Click="OnReloadExtras" />
               <Button x:Name="SaveExtrasButton" Content="保存" Classes="accent" Click="OnSaveExtras"
-                      ToolTip.Tip="engine-files.jsonに書く（Edit-EngineFiles.ps1を使う）" />
+                      ToolTip.Tip="このサーバーの本体フォルダの設定としてengine-extras.jsonに書く（Edit-EngineFiles.ps1を使う）" />
             </StackPanel>
           </StackPanel>
         </Border>

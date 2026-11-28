@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using InfraLauncher.Core.Models;
 
@@ -36,8 +36,9 @@ public sealed partial class ManifestClient(HttpClient http)
             info = Check(bytes, signature, pinnedKey);
         }
         var manifest = Parse(Decode(bytes), uri, trusted: pinnedKey is not null);
-        // 本体のフォルダ名に付ける文字。配信元（ホストとポート）から作るので、サーバーリストの名前を変えても変わらない
-        var origin = uri.IsFile ? Path.GetDirectoryName(uri.LocalPath) ?? uri.LocalPath : uri.Authority;
+        // 本体のフォルダ名に付ける文字。配信元のホスト名から作るので、サーバーリストの名前を変えても変わらない。
+        // ポートは入れない（HTTPSにして http://host/ から https://host:8443/ に変えたとき、フォルダが変わって入れ直しにならないように）
+        var origin = uri.IsFile ? Path.GetDirectoryName(uri.LocalPath) ?? uri.LocalPath : uri.IdnHost;
         var tag = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(origin.ToLowerInvariant())))[..6];
         foreach (var s in manifest.Servers)
         {

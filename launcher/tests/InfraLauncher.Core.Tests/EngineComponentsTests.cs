@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -220,6 +220,43 @@ public sealed class EngineComponentsTests : IDisposable
         Assert.Empty(_service.Sync.FindUnusedEngineInstalls([now]));
         Assert.True(File.Exists(Path.Combine(now, "sim.exe")));
         Assert.True(File.Exists(Path.Combine(now, "p", "a.pak")));
+    }
+
+    [Theory]
+    [InlineData("sim-r1-0a1b2c3d")]   // 版ごとに分けていたころのフォルダ
+    [InlineData("s-0a1b2c")]          // 同じサーバーで、配信元の文字だけが違うフォルダ（以前はポートも入れていた）
+    public async Task CarriesOverEditedSimuconfFromTheOldFolder(string oldName)
+    {
+        var server = Default();
+        var settings = new LauncherSettings();
+        server.InstallFolderName = oldName;
+        await _service.SyncServerAsync(server, settings);
+        var old = _layout.EngineDir(oldName);
+        File.WriteAllText(Path.Combine(old, "config", "simuconf.tab"), "my settings");
+
+        server.InstallFolderName = "s-abc123";
+        await _service.SyncServerAsync(server, settings);
+        var now = _layout.EngineDir("s-abc123");
+        Assert.Equal("my settings", File.ReadAllText(Path.Combine(now, "config", "simuconf.tab")));
+
+        // 新しいフォルダで書き換えたあとは、もう写さない
+        File.WriteAllText(Path.Combine(now, "config", "simuconf.tab"), "new settings");
+        await _service.SyncServerAsync(server, settings);
+        Assert.Equal("new settings", File.ReadAllText(Path.Combine(now, "config", "simuconf.tab")));
+    }
+
+    [Fact]
+    public async Task DoesNotCarryOverSettingsFromAnotherServer()
+    {
+        var server = Default();
+        var settings = new LauncherSettings();
+        server.InstallFolderName = "t-0a1b2c";
+        await _service.SyncServerAsync(server, settings);
+        File.WriteAllText(Path.Combine(_layout.EngineDir("t-0a1b2c"), "config", "simuconf.tab"), "other server");
+
+        server.InstallFolderName = "s-abc123";
+        await _service.SyncServerAsync(server, settings);
+        Assert.Equal("conf", File.ReadAllText(Path.Combine(_layout.EngineDir("s-abc123"), "config", "simuconf.tab")));
     }
 
     [Fact]

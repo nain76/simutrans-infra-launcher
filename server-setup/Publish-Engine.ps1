@@ -40,8 +40,6 @@ $ErrorActionPreference = 'Stop'
 $NeverFolders = $EngineNeverFolders
 $NeverFiles = $EngineNeverFiles
 
-Move-LegacyEngineExtra
-
 # 配るもの（推奨設定。engine-files.jsonがあればそちらを使う）
 $rulesPath = Join-Path $PSScriptRoot 'engine-files.json'
 $rulesName = 'engine-files.json（カスタム）'
@@ -111,6 +109,9 @@ $manifestDir = Split-Path -Parent $manifestPath
 if (-not $dst.StartsWith($manifestDir + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
     throw "-Destinationはサーバーリストと同じフォルダの下にしてください: $dst"
 }
+
+# 以前の版の engine-files.json に書いた追加分を、本体フォルダごとの設定に移す（この本体フォルダも移す先に入れる）
+Move-LegacyEngineExtra @($src)
 
 # この本体フォルダで追加で配るもの（サーバー管理ツールの「追加で配るもの」で選んだもの）
 $extra = Find-EngineExtra (Get-EngineExtras) $src
@@ -224,6 +225,11 @@ $lines = foreach ($f in $files) {
 }
 $lines = @($lines)
 $lines += @($components | Where-Object { $_.Id -ne $EngineExtraId } | ForEach-Object { "component|{0}|{1}|{2}|{3}" -f $_.Id, $_.Name, $_.Required, $_.Recommended })
+# 追加で配るものがあるときは、本体フォルダの場所を計算に入れる。追加分だけが違う別の本体フォルダ（テスト用の複製など）と
+# 同じ版の名前になり、公開フォルダを上書きし合わないようにするため。中身は入れないので、追加分が変わっても版は変わらない
+if (@($files | Where-Object { $_.Component -eq $EngineExtraId }).Count -gt 0) {
+    $lines += "extra-source|$((Get-FullPath $src).TrimEnd('\', '/').ToLowerInvariant())"
+}
 $sha = [System.Security.Cryptography.SHA256]::Create()
 $fingerprint = ([System.BitConverter]::ToString($sha.ComputeHash($Utf8NoBom.GetBytes(($lines -join "`n")))) -replace '-', '').ToLowerInvariant()
 # 版の名前はexeの名前にする（OTRPのsim-WinGDI64-OTRPv62_0_3.exeなどは、exeに書かれた版が元のsimutransの版

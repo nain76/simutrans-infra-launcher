@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
 using InfraLauncher.Core;
 
@@ -444,6 +444,12 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task OfferCleanUpAsync()
     {
+        // 読み込めなかったサーバーリストがあると、そのサーバーが使っている本体が分からず、今使っているフォルダを
+        // 「使っていない」と取り違えるので、その回は片付けを出さない（全部読めたときに出す）
+        if (_rows.Any(r => r.Kind == ServerRowKind.ListError))
+        {
+            return;
+        }
         var inUse = new List<string>();
         foreach (var row in _rows.Where(r => r.Server is not null))
         {
@@ -452,7 +458,10 @@ public partial class MainWindow : Window
                 inUse.AddRange(_service.Sync.Plan(row.Server!, _settings, OptionsFor(row)).Items
                     .Where(i => i.Kind == SyncItemKind.Engine).Select(i => i.TargetDir));
             }
-            catch (SyncException) { }
+            catch (SyncException)
+            {
+                return;
+            }
         }
         var unused = _service.Sync.FindUnusedEngineInstalls(inUse);
         if (unused.Count == 0)

@@ -196,10 +196,13 @@ function Get-EngineSource([string] $paksetSource) {
     return Find-SimutransExe (Split-Path -Parent $paksetSource)
 }
 
-# 本体の公開で絶対に配らないもの（engine-files.jsonに書いても、サーバー管理ツールで選んでも変わらない）
+# 本体の公開で絶対に配らないもの（engine-files.jsonに書いても、サーバー管理ツールで選んでも変わらない）。
+# ランチャーが受け取りを断るもの（ManifestClient.BlockedExtensions）はすべて入れる。入っていないと、配ったときに
+# 友人全員の同期が止まる。*.dll は本体フォルダの直下のものだけ配り、フォルダの中のものは配らない
 $EngineNeverFolders = @('save', 'screenshot', 'addons')
-$EngineNeverFiles = @('*.bat', '*.cmd', '*.ps1', '*.psm1', '*.vbs', '*.vbe', '*.js', '*.jse', '*.wsf', '*.hta', '*.lnk', '*.url', '*.reg',
-    '*.exe', '*.com', '*.scr', '*.msi', '*.sve', '*.sv_', '*.log', 'settings.xml', '*pwdhash*', 'index.json', 'web.config')
+$EngineNeverFiles = @('*.bat', '*.cmd', '*.ps1', '*.psm1', '*.psd1', '*.ps1xml', '*.vbs', '*.vbe', '*.js', '*.jse', '*.wsf', '*.wsh',
+    '*.hta', '*.lnk', '*.url', '*.reg', '*.pif', '*.sct', '*.msc', '*.cpl', '*.jar', '*.sh', '*.py', '*.app', '*.so', '*.dylib',
+    '*.exe', '*.com', '*.scr', '*.msi', '*.msp', '*.dll', '*.sve', '*.sv_', '*.log', 'settings.xml', '*pwdhash*', 'index.json', 'web.config')
 
 <#
   本体フォルダごとに追加で配るもの（連動盤のデータなど）。サーバー管理ツールの「追加で配るもの」で選ぶ。
@@ -242,16 +245,26 @@ function Find-EngineExtra($sources, [string] $folder) {
     return @($sources | Where-Object { $_.folder.TrimEnd('\', '/') -ieq $full })[0]
 }
 
-# 公開の設定に登録してある本体フォルダ（本体のexeがあるフォルダ）
+# 公開の設定に登録してある本体フォルダ（本体のexeがあるフォルダ）。engine_source がフォルダの形（以前の版）でも返す
 function Get-EngineSourceFolders($settings) {
     return , @($settings.paksets | ForEach-Object { $_.engine_source } |
-        Where-Object { $_ -and $_ -ne 'none' -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
-        ForEach-Object { Split-Path -Parent (Get-FullPath $_) } | Sort-Object -Unique)
+        Where-Object { $_ -and $_ -ne 'none' -and (Test-Path -LiteralPath $_) } |
+        ForEach-Object { Get-EngineSourceFolder $_ } | Sort-Object -Unique)
+}
+
+# 公開の設定の engine_source（exeのパス。以前の版ではフォルダのこともある）から、本体フォルダを返す
+function Get-EngineSourceFolder([string] $engineSource) {
+    $full = Get-FullPath $engineSource
+    if (Test-Path -LiteralPath $full -PathType Container) { return $full }
+    return Split-Path -Parent $full
 }
 
 # 以前の版は追加分を engine-files.json の部品 extra に書き、すべての本体フォルダに効いていた。
-# 本体フォルダごとの engine-extras.json に移す（そのフォルダに実際にあるものだけ）
-function Move-LegacyEngineExtra {
+# 本体フォルダごとの engine-extras.json に移す（そのフォルダに実際にあるものだけ）。
+# $extraFolders には、公開の設定のほかに確かめる本体フォルダを渡す（いま公開している本体フォルダなど）。
+# どの本体フォルダにも移せなかったものがあれば、engine-files.json から消さずに残し、知らせる
+# （黙って消すと、次の公開で配られなくなり、友人のPCからも消えるため）
+function Move-LegacyEngineExtra([string[]] $extraFolders = @()) {
     $customPath = Join-Path $PSScriptRoot 'engine-files.json'
     if (-not (Test-Path -LiteralPath $customPath)) { return }
     $rules = Read-JsonFile $customPath
@@ -262,17 +275,42 @@ function Move-LegacyEngineExtra {
     $required = [bool]($legacy.PSObject.Properties['required'] -and $legacy.required)
     $legacyFolders = @(if ($legacy.PSObject.Properties['folders']) { $legacy.folders })
     $legacyFiles = @(if ($legacy.PSObject.Properties['files']) { $legacy.files })
-    foreach ($folder in (Get-EngineSourceFolders (Get-PublishSettings))) {
-        if (Find-EngineExtra $sources $folder) { continue }
-        $folders = @($legacyFolders | Where-Object { Test-Path -LiteralPath (Join-Path $folder $_) -PathType Container })
+    $candidates = @()
+    foreach ($f in (Get-EngineSourceFolders (Get-PublishSettings))) { $candidates += [string]$f }
+    foreach ($f in $extraFolders) { if ($f) { $candidates += [string](Get-FullPath $f) } }
+    $candidates = @($candidates | Sort-Object -Unique)
+    $moved = @{}
+    foreach ($folder in $candidates) {
+        if (-not (Test-Path -LiteralPath $folder -PathType Container)) { continue }
+        # 「themes/*.tab」のようなフォルダの中の名前は、本体フォルダごとの設定では書けないので移さない
+        $folders = @($legacyFolders | Where-Object { $_ -notmatch '[\\/]' -and (Test-Path -LiteralPath (Join-Path $folder $_) -PathType Container) })
         $files = @($legacyFiles | Where-Object {
             $pattern = $_
             @(Get-ChildItem -LiteralPath $folder -File -Force | Where-Object { $_.Name -like $pattern }).Count -gt 0 })
+        $existing = Find-EngineExtra $sources $folder
+        if ($existing) {
+            # すでにこの本体フォルダの設定があるときは、そちらを優先する（移したことにはしない）
+            foreach ($x in @($folders | Where-Object { @($existing.folders) -contains $_ })) { $moved["folder|$x"] = $true }
+            foreach ($x in @($files | Where-Object { @($existing.files) -contains $_ })) { $moved["file|$x"] = $true }
+            continue
+        }
         if ($folders.Count + $files.Count -gt 0) {
             $sources += [pscustomobject]@{ folder = $folder; required = $required; folders = $folders; files = $files }
+            foreach ($x in $folders) { $moved["folder|$x"] = $true }
+            foreach ($x in $files) { $moved["file|$x"] = $true }
         }
     }
-    Save-EngineExtras $sources
+    $left = @(@($legacyFolders | Where-Object { -not $moved.ContainsKey("folder|$_") }) + @($legacyFiles | Where-Object { -not $moved.ContainsKey("file|$_") }))
+    if ($moved.Count -gt 0) { Save-EngineExtras $sources }
+    if ($left.Count -gt 0) {
+        # 移せたものは engine-files.json からも外し、残りだけを置いておく
+        $legacy | Add-Member -NotePropertyName folders -NotePropertyValue @($legacyFolders | Where-Object { -not $moved.ContainsKey("folder|$_") }) -Force
+        $legacy | Add-Member -NotePropertyName files -NotePropertyValue @($legacyFiles | Where-Object { -not $moved.ContainsKey("file|$_") }) -Force
+        if ($moved.Count -gt 0) { Write-JsonFile $customPath $rules }
+        Write-Warning ("engine-files.jsonの追加で配るもの（extra）のうち、次のものはどの本体フォルダにも見つからず、移せませんでした（{0}）" -f ($left -join ', '))
+        Write-Warning 'これらは今は配っていません。サーバー管理ツールの「追加で配るもの」で選び直すか、要らなければengine-files.jsonから消してください'
+        return
+    }
     $output = [ordered]@{}
     if ($rules.PSObject.Properties['_comment']) { $output._comment = $rules._comment }
     $output.components = @($rules.components | Where-Object { $_.id -ne $EngineExtraId })

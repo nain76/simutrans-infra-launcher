@@ -12,7 +12,7 @@
     絶対に配らないもの（スクリプトやバッチファイル、exe、セーブデータ、ログ、save / screenshot / addons など）は
     選べない。選んだフォルダの中にあっても、公開のときに外す。
 
-    書き換えたあとは、Publish-Pakset.bat（サーバー管理ツールの「paksetと本体を公開」）で公開し直すと友人に届く。
+    書き換えたあとは、Publish-Pakset.bat（サーバー管理ツールの「公開し直す」）で公開し直すと友人に届く。
     サーバー管理ツールから呼ばれる。
 
 .EXAMPLE
@@ -35,7 +35,8 @@ Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Common.ps1')
 
-Move-LegacyEngineExtra
+# 一覧を見るだけのとき（サーバー管理ツールが起動のたびに呼ぶ）は、設定を書き換えない
+if (-not $List) { Move-LegacyEngineExtra @($Source) }
 
 $customPath = Join-Path $PSScriptRoot 'engine-files.json'
 $rulesPath = if (Test-Path -LiteralPath $customPath) { $customPath } else { Join-Path $PSScriptRoot 'engine-files.default.json' }
@@ -74,7 +75,7 @@ if ($settings.manifest -and (Test-Path -LiteralPath $settings.manifest)) {
 function Get-ServersFor([string] $folder) {
     $ids = @($settings.paksets | Where-Object {
             $_.engine_source -and $_.engine_source -ne 'none' -and
-            (Split-Path -Parent (Get-FullPath $_.engine_source)) -ieq $folder } | ForEach-Object { $_.server_ids })
+            (Get-EngineSourceFolder $_.engine_source) -ieq $folder } | ForEach-Object { $_.server_ids })
     return @($ids | Sort-Object -Unique | ForEach-Object { if ($serverNames.ContainsKey($_)) { "$($serverNames[$_])（$_）" } else { $_ } })
 }
 
@@ -147,4 +148,4 @@ else {
     $kind = if ($isRequired) { '必須' } else { '推奨' }
     Write-Output "$folder（$servers）で追加で配るもの（$kind）: $($names -join '、')"
 }
-Write-Output 'engine-extras.json に書きました。「paksetと本体を公開」（Publish-Pakset.bat）を実行すると友人に届きます'
+Write-Output 'engine-extras.jsonに書きました。「公開し直す」でこのサーバーの本体を公開し直すと友人に届きます'

@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using InfraLauncher.Core;
@@ -88,6 +88,23 @@ public sealed class SignatureTests : IDisposable
         var s = m.Servers[0];
         Assert.Matches("^" + System.Text.RegularExpressions.Regex.Escape(s.Id) + "-[0-9a-f]{6}$", s.InstallFolderName);
         Assert.Equal(s.InstallFolderName, s.EngineFolderName);
+    }
+
+    [Fact]
+    public async Task KeepsInstallFolderNameWhenOnlyTheSchemeOrPortChanges()
+    {
+        // HTTPSにして http://h/ から https://h:8443/ に変えても、本体のフォルダは変わらない（入れ直しにならない）
+        var handler = new SequenceHandler(new()
+        {
+            ["http://h/list-a.json"] = [ManifestBytes],
+            ["https://h:8443/list-b.json"] = [ManifestBytes],
+            ["https://other/list-a.json"] = [ManifestBytes],
+        });
+        var http = (await Client(handler).LoadAsync(new Uri("http://h/list-a.json"))).Servers[0];
+        var https = (await Client(handler).LoadAsync(new Uri("https://h:8443/list-b.json"))).Servers[0];
+        var other = (await Client(handler).LoadAsync(new Uri("https://other/list-a.json"))).Servers[0];
+        Assert.Equal(http.InstallFolderName, https.InstallFolderName);
+        Assert.NotEqual(http.InstallFolderName, other.InstallFolderName);
     }
 
     [Fact]
