@@ -15,12 +15,12 @@ public sealed class InstallLayout(string root, string? defaultInstallRoot = null
 
     /// <summary>
     /// 本体とpaksetの既定のダウンロード先。隠しフォルダ（AppData）の中だと、セーブデータや設定を探しにくいので、見える場所にする。
-    /// Windows: C:\Games\simutrans（ドキュメントやデスクトップはOneDriveに同期されることが多く、ダウンロードが止まる原因になるため避ける）、
-    /// そのほか: ~/Simutrans
+    /// Windows: C:\Simutrans_Launcher（ランチャーのexe名と同じにして、何のフォルダか分かるようにする。ドキュメントやデスクトップはOneDriveに同期されることが多く、ダウンロードが止まる原因になるため避ける）、
+    /// そのほか: ~/Simutrans_Launcher
     /// </summary>
     public static string VisibleInstallRoot() => OperatingSystem.IsWindows()
-        ? Path.Combine(Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\", "Games", "simutrans")
-        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Simutrans");
+        ? Path.Combine(Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\", "Simutrans_Launcher")
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Simutrans_Launcher");
 
     public string SettingsPath => Path.Combine(Root, "settings.json");
 

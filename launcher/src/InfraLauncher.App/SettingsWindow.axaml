@@ -14,7 +14,7 @@
     <TextBlock Text="共有されたサーバーリストに、このPC用のsimutrans本体が含まれていない場合に使います。手動プロファイルを追加するときの初期値にもなります。"
                Opacity="0.75" TextWrapping="Wrap" />
     <Grid ColumnDefinitions="*,Auto">
-      <TextBox x:Name="SimutransExe" Watermark="C:\Games\simutrans\simutrans.exe" />
+      <TextBox x:Name="SimutransExe" Watermark="C:\simutrans\simutrans.exe" />
       <Button Grid.Column="1" Content="参照…" Margin="8,0,0,0" Click="OnBrowse" />
     </Grid>
 

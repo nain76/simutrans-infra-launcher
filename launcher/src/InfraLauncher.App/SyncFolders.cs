@@ -1,4 +1,4 @@
-namespace InfraLauncher.App;
+﻿namespace InfraLauncher.App;
 
 /// <summary>OneDriveなどのクラウド同期フォルダかどうか。数百MBのゲームのファイルを置くと、同期されたり「オンライン専用」になったりして困る。</summary>
 public static class SyncFolders
@@ -20,10 +20,10 @@ public static class SyncFolders
     }
 
     public const string Advice =
-        "おすすめはC:\\Games\\simutransのように、Cドライブの直下に作ったフォルダです。" +
+        "おすすめはC:\\Simutrans_Launcherのように、Cドライブの直下に作ったフォルダです。" +
         "「ドキュメント」や「デスクトップ」はOneDriveに同期されていることがあるので避けてください。";
 
     public static string Warning(string service) =>
         $"{service}のフォルダの中です。数百MBのファイルがクラウドに同期されたり、「オンライン専用」になってsimutransが読み込めなくなったり、" +
-        "ダウンロードが止まったりします。C:\\Games\\simutransのようなCドライブ直下のフォルダに変えてください。";
+        "ダウンロードが止まったりします。C:\\Simutrans_LauncherのようなCドライブ直下のフォルダに変えてください。";
 }

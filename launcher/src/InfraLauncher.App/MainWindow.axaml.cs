@@ -368,6 +368,10 @@ public partial class MainWindow : Window
                 SetBusy(true, $"{row.Name}を同期しています…");
             }
             var options = OptionsFor(row);
+            if (server.EngineDownloadAllowed && !await PrepareInstallRootAsync(_service.Sync.InstallRoot(_settings, options)))
+            {
+                return;
+            }
             _syncCts = cts;
             _lastProgress = DateTime.Now;
             _lastStage = StatusText.Text ?? "";
@@ -442,6 +446,42 @@ public partial class MainWindow : Window
     /// どのサーバーも使っていない本体のフォルダ（以前の版は本体の版ごとにフォルダを分けていたので、版が変わるたびに残っていた）を
     /// 見つけたら、片付けるか聞く。消すのはランチャーが入れたファイルだけで、自分で置いたファイル（セーブデータなど）は残す。
     /// </summary>
+    /// <summary>
+    /// ダウンロード先がまだなく、ドライブの直下（C:\Simutrans_Launcher など）なら、作る前に知らせて確かめる。
+    /// 作れなかったとき（管理者が制限しているPCなど）は、ほかの場所を選ぶよう案内する。
+    /// 管理者の権限（UAC）はもらわない。ダウンロードしたものを管理者として扱うことになり、安全ではないため。
+    /// </summary>
+    private async Task<bool> PrepareInstallRootAsync(string root)
+    {
+        if (Directory.Exists(root))
+        {
+            return true;
+        }
+        var parent = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(root));
+        if (parent is not null && string.Equals(parent, Path.GetPathRoot(root), StringComparison.OrdinalIgnoreCase)
+            && !await Dialogs.ConfirmAsync(this, "ダウンロード先のフォルダ",
+                $"simutrans本体とpaksetを入れるため、{Path.GetPathRoot(root)?.TrimEnd(':', '\\', '/')}ドライブの直下に次のフォルダを作ります。\n{root}\n\n" +
+                "ドキュメントやデスクトップはOneDriveに同期されることが多く、ダウンロードが止まる原因になるので、ドライブの直下を使います。" +
+                "ほかの場所にしたいときは「キャンセル」を押し、「インストール設定」でダウンロード先を変えてください。", "作って続ける"))
+        {
+            StatusText.Text = "同期を取りやめました。ダウンロード先は「インストール設定」で変えられます";
+            return false;
+        }
+        try
+        {
+            Directory.CreateDirectory(root);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SyncLog.Write($"ダウンロード先を作れませんでした: {root}（{ex.Message}）");
+            StatusText.Text = $"ダウンロード先のフォルダを作れませんでした: {root}\n" +
+                "このPCでは、その場所にフォルダを作ることが許されていないようです（会社や学校のPCなど）。" +
+                "「インストール設定」で、自分のユーザーフォルダの中など、書き込めるフォルダに変えてください（OneDriveの中は避けてください）";
+            return false;
+        }
+    }
+
     private async Task OfferCleanUpAsync()
     {
         // 読み込めなかったサーバーリストがあると、そのサーバーが使っている本体が分からず、今使っているフォルダを

@@ -17,4 +17,4 @@
 
 ランチャーを初めて開くと「WindowsによってPCが保護されました」と出ることがあります。ランチャーに電子署名がないためです。このzipをサーバー管理者から直接受け取ったときだけ、「詳細情報」を押してから「実行」を押してください。管理者がSHA256を教えてくれた場合は、PowerShellで`Get-FileHash simutrans_Launcher.zip`を実行し、同じ値か確かめてから開いてください。
 
-simutrans本体とpaksetは、何も変えなければ`C:\Games\simutrans`に入ります。
+simutrans本体とpaksetは、何も変えなければ`C:\Simutrans_Launcher`に入ります。初めて同期するとき、Cドライブの直下にこのフォルダを作ってよいか確認が出ます。

@@ -54,7 +54,7 @@ server-setup のバッチファイルと、中で動くスクリプトの対応�
 - 署名の鍵は `%LOCALAPPDATA%\InfraLauncherServer\signing-key.dat`（DPAPI CurrentUser）。バックアップは PBKDF2-SHA256 30万回、AES-256-CBC、HMAC-SHA256。
 - 公開の設定は `server-setup/publish-settings.json`（manifest、share_url、paksets）。サーバーリストの場所は `Resolve-ManifestPath` で決める。新しく決めたランダムな名前はすぐ設定に保存し、続けて呼ばれたスクリプトも同じ名前を使う。
 - 本体は許可リスト（`engine-files.default.json`、上書きは `engine-files.json`）の部品だけ配る。追加分は本体フォルダごとに engine-extras.json に持ち、公開のとき部品 extra になる（以前の版で engine-files.json に書いた extra は Move-LegacyEngineExtra が移す）。絶対に配らないものの一覧は Common.ps1 の `$EngineNeverFolders` と `$EngineNeverFiles`。`themes/*.tab` のような「フォルダ/名前」は直下のファイルだけ。paksetのフォルダは本体と別に公開する。
-- 本体はダウンロード先（既定は Windows で `C:\Games\simutrans`）の下に、サーバーごとに1つのフォルダ（`id-配信元から作った6文字`、ServerEntry.EngineFolderName）を作って入れ、版が変わっても同じフォルダを更新する。以前の版ごとのフォルダは、同期のあと FindUnusedEngineInstalls で見つけて、確認してから片付ける。
+- 本体はダウンロード先（既定は Windows で `C:\Simutrans_Launcher`。ドライブ直下に新しく作るときは確認を出し、UACは求めない）の下に、サーバーごとに1つのフォルダ（`id-配信元から作った6文字`、ServerEntry.EngineFolderName）を作って入れ、版が変わっても同じフォルダを更新する。以前の版ごとのフォルダは、同期のあと FindUnusedEngineInstalls で見つけて、確認してから片付ける。
 - ランチャーの同期は差分ダウンロード。30秒データが来なければ打ち切り、途切れたら3回まで再試行。途中のファイルは `%LOCALAPPDATA%\InfraLauncher\downloads\partial`、記録は `logs/sync.log`。
 - `config/simuconf.tab` は同期で上書きしない。プレイヤー名は起動のたびにこのファイルの先頭に印付きで書く（simutransに名前の起動オプションがなく、tabファイルは最初に出たキーを使うため）。
 
@@ -113,7 +113,7 @@ Fableによる差分レビュー
 - レビューは Fable のエージェント1人に、前回のレビューからの差分（.md を除く）だけを渡して頼む。直すのは Opus（このセッションのモデル）で行い、Fable はレビューだけにする。
 - 2026-11-28 に b641269..3fa168b をレビューした。直したのは、追加で配るものだけが違う本体フォルダの版の名前の重なり、読めないサーバーリストがあるときの片付け、旧 engine-files.json の extra が移す先なしに消えること、追加フォルダの中の .dll などの公開、フォルダ名の6文字へのポートの混入、以前の本体フォルダからの simuconf.tab の引き継ぎ、画面とスクリプトの古い文言。
 - 残したもの（低）は、追加で配るものだけを変えて公開したとき、署名し終わるまでの短い間、公開中のサーバーリストと index.json が合わないこと。
-- 次のレビューの起点は、このレビューの直しを入れたコミット（git log で「Fableのレビュー」を含むもの）。次は、Windowsでの片付けと引き継ぎ（C:\Games を作れない端末を含む）と、Write-DistWebConfig の出力を見てもらう。
+- 次のレビューの起点は、このレビューの直しを入れたコミット（git log で「Fableのレビュー」を含むもの）。次は、Windowsでの片付けと引き継ぎ（C:\Simutrans_Launcher を作れない端末を含む）と、Write-DistWebConfig の出力を見てもらう。
 
 そのほか
 

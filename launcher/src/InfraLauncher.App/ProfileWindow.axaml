@@ -16,7 +16,7 @@
 
     <TextBlock Text="simutrans本体" FontWeight="SemiBold" Margin="0,10,0,0" />
     <Grid ColumnDefinitions="*,Auto">
-      <TextBox x:Name="ExeBox" Watermark="C:\Games\simutrans\simutrans.exe" />
+      <TextBox x:Name="ExeBox" Watermark="C:\simutrans\simutrans.exe" />
       <Button Grid.Column="1" Content="参照…" Margin="8,0,0,0" Click="OnBrowseExe" />
     </Grid>
 

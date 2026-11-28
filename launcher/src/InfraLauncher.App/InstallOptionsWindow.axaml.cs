@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -154,7 +154,7 @@ public partial class InstallOptionsWindow : Window
         var root = RootBox.Text?.Trim().Trim('"');
         if (!string.IsNullOrEmpty(root) && !Path.IsPathRooted(root))
         {
-            ErrorText.Text = "ダウンロード先はフルパスで入れてください（例: C:\\Games\\simutrans）";
+            ErrorText.Text = "ダウンロード先はフルパスで入れてください（例: C:\\Simutrans_Launcher）";
             ErrorText.IsVisible = true;
             return;
         }
