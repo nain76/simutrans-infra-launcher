@@ -1,0 +1,377 @@
+<!doctype html><html><head><meta charset=utf-8></head><body><title>Simutrans配信基盤の構成図</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 構成図を主役に、その下へ一覧表を縦に積む。図だけは横スクロール可 */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --fg: #1d2329; --muted: #5d6873; --line: #c9d0d6;
+  --client: #2563a8; --client-bg: #eaf1fa;
+  --net: #5b6570; --net-bg: #eef0f2;
+  --vps: #2e7d4f; --vps-bg: #f0f7f2;
+  --win: #0f6e83; --win-bg: #e8f4f6;
+  --step: #d9730d; --step-fg: #ffffff;
+  --font-body: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", "BIZ UDGothic", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15191d; --surface: #1d2328; --fg: #e4e8ec; --muted: #9aa5b0; --line: #3a444d;
+  --client: #7fb0e8; --client-bg: #1a2836;
+  --net: #a3adb7; --net-bg: #222a31;
+  --vps: #6cc28f; --vps-bg: #172620;
+  --win: #5ec0d4; --win-bg: #15282d;
+  --step: #f0943a; --step-fg: #1a1a1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15191d; --surface: #1d2328; --fg: #e4e8ec; --muted: #9aa5b0; --line: #3a444d;
+  --client: #7fb0e8; --client-bg: #1a2836;
+  --net: #a3adb7; --net-bg: #222a31;
+  --vps: #6cc28f; --vps-bg: #172620;
+  --win: #5ec0d4; --win-bg: #15282d;
+  --step: #f0943a; --step-fg: #1a1a1a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 32px 64px; display: grid; gap: 40px; }
+header h1 { font-size: 26px; margin: 0 0 6px; text-wrap: balance; font-weight: 700; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; }
+h2 { font-size: 19px; margin: 0 0 12px; font-weight: 700; text-wrap: balance; }
+section > p { margin: 0 0 14px; max-width: 72ch; color: var(--muted); }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+
+.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.figure svg { display: block; min-width: 1100px; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; border: 2px solid; display: inline-block; }
+
+/* SVG */
+.g-client { fill: var(--client-bg); stroke: var(--client); }
+.g-net { fill: var(--net-bg); stroke: var(--net); }
+.g-vps { fill: var(--vps-bg); stroke: var(--vps); }
+.g-win { fill: var(--win-bg); stroke: var(--win); }
+.grp { stroke-width: 1.5; }
+.dash { stroke-dasharray: 6 4; }
+.node { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.t-grp { font: 700 14px var(--font-body); }
+.t-client { fill: var(--client); } .t-net { fill: var(--net); } .t-vps { fill: var(--vps); } .t-win { fill: var(--win); }
+.t-h { font: 700 13px var(--font-body); fill: var(--fg); }
+.t-s { font: 400 11.5px var(--font-body); fill: var(--muted); }
+.t-m { font: 400 11px var(--font-mono); fill: var(--fg); }
+.t-lbl { font: 500 11.5px var(--font-body); fill: var(--fg); }
+.flow { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+.flow-soft { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.arrowhead { fill: var(--fg); } .arrowhead-soft { fill: var(--muted); }
+.step circle { fill: var(--step); }
+.step text { font: 700 12px var(--font-body); fill: var(--step-fg); text-anchor: middle; dominant-baseline: central; }
+.lbl-bg { fill: var(--surface); }
+
+/* 表 */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.zone { white-space: nowrap; font-weight: 500; }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
+.chip.client { color: var(--client); border-color: var(--client); }
+.chip.net { color: var(--net); border-color: var(--net); }
+.chip.vps { color: var(--vps); border-color: var(--vps); }
+.chip.win { color: var(--win); border-color: var(--win); }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+.steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.steps .n { width: 24px; height: 24px; border-radius: 50%; background: var(--step); color: var(--step-fg); font-weight: 700; font-size: 13px; display: grid; place-items: center; margin-top: 2px; }
+.steps div { min-width: 0; }
+.steps b { font-weight: 700; }
+footer { color: var(--muted); font-size: 13px; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Simutrans配信基盤の構成図</h1>
+  <p>友人のPCのランチャー、インターネット上のサービス、VPS上のWindows Serverの3つの区画で、何がどこで動き、どの経路でつながるかをまとめた図です。2026年12月時点の設計で、設定値は既定値（配信8080、HTTPS 8443、公開フォルダ<code>C:\simutrans-dist</code>、友人のダウンロード先<code>C:\Games\simutrans</code>）で描いています。</p>
+</header>
+
+<section>
+  <h2>全体構成</h2>
+  <div class="figure" role="img" aria-label="友人のPC、インターネット、VPSの3区画の構成図">
+  <svg viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+      <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-soft"/></marker>
+    </defs>
+
+    <!-- 友人のPC -->
+    <rect x="20" y="40" width="330" height="680" rx="8" class="g-client grp"/>
+    <text x="36" y="66" class="t-grp t-client">友人のPC（Windows）</text>
+
+    <rect x="36" y="85" width="298" height="92" rx="5" class="node"/>
+    <text x="48" y="106" class="t-h">ランチャーのデータ</text>
+    <text x="48" y="124" class="t-m">%LOCALAPPDATA%\InfraLauncher</text>
+    <text x="48" y="142" class="t-s">settings.json（登録した公開鍵、プレイヤー名）</text>
+    <text x="48" y="159" class="t-s">installed.json、downloads\partial、logs\sync.log</text>
+
+    <rect x="36" y="192" width="298" height="128" rx="5" class="node" style="stroke:var(--client);stroke-width:2"/>
+    <text x="48" y="214" class="t-h">Simutrans_Launcher.exe</text>
+    <text x="48" y="232" class="t-s">.NET 10、Avalonia、単一exe</text>
+    <text x="48" y="252" class="t-s">署名の確認、SHA256の照合</text>
+    <text x="48" y="270" class="t-s">差分ダウンロード、稼働確認（1分ごと）</text>
+    <text x="48" y="288" class="t-s">プレイヤー名を simuconf.tab に書く</text>
+    <text x="48" y="306" class="t-s">起動オプション -noaddons -load net:…</text>
+
+    <rect x="36" y="338" width="298" height="126" rx="5" class="node"/>
+    <text x="48" y="360" class="t-h">ダウンロード先（サーバーごとに1フォルダ）</text>
+    <text x="48" y="378" class="t-m">C:\Games\simutrans\friends-a-3f9k2a\</text>
+    <text x="48" y="398" class="t-s">本体（許可リストの部品と追加で配るもの）</text>
+    <text x="48" y="416" class="t-s">pakset（本体フォルダの中）、simuconf.tabは残す</text>
+    <text x="48" y="434" class="t-s">版が変わっても同じフォルダを差分で更新</text>
+    <text x="48" y="452" class="t-s">古い版のフォルダは確認してから片付け</text>
+
+    <rect x="36" y="478" width="298" height="96" rx="5" class="node"/>
+    <text x="48" y="500" class="t-h">遊ぶ人</text>
+    <text x="48" y="520" class="t-s">確認コードを手で入力して登録</text>
+    <text x="48" y="538" class="t-s">本体の初回起動時に配布元とSHA256を承認</text>
+    <text x="48" y="556" class="t-s">ランチャーはコードを画面に出さない</text>
+
+    <rect x="36" y="600" width="298" height="96" rx="5" class="node"/>
+    <text x="48" y="622" class="t-h">simutrans（クライアント）</text>
+    <text x="48" y="640" class="t-m">sim-WinGDI64-OTRPv62_0_3.exe</text>
+    <text x="48" y="660" class="t-s">ランチャーが起動し、サーバーに接続</text>
+    <text x="48" y="678" class="t-s">手元の別アドオンは読まない</text>
+
+    <!-- インターネット -->
+    <rect x="378" y="40" width="190" height="780" rx="8" class="g-net grp dash"/>
+    <text x="394" y="66" class="t-grp t-net">インターネット</text>
+
+    <rect x="394" y="82" width="158" height="52" rx="5" class="node"/>
+    <text x="406" y="103" class="t-h">GitHub</text>
+    <text x="406" y="121" class="t-s">win-acmeの配布元</text>
+
+    <rect x="394" y="146" width="158" height="52" rx="5" class="node"/>
+    <text x="406" y="167" class="t-h">Let's Encrypt</text>
+    <text x="406" y="185" class="t-s">無料の証明書（ACME）</text>
+
+    <rect x="394" y="210" width="158" height="40" rx="5" class="node"/>
+    <text x="406" y="235" class="t-h">ダイナミックDNS</text>
+
+    <rect x="394" y="470" width="158" height="68" rx="5" class="node"/>
+    <text x="406" y="491" class="t-h">Discord（DM）</text>
+    <text x="406" y="509" class="t-s">配信サーバーとは</text>
+    <text x="406" y="525" class="t-s">別の経路</text>
+
+    <rect x="394" y="740" width="158" height="62" rx="5" class="node"/>
+    <text x="406" y="761" class="t-h">管理者のPC</text>
+    <text x="406" y="779" class="t-s">鍵のバックアップを保管</text>
+    <text x="406" y="795" class="t-s">signing-key-backup.json</text>
+
+    <!-- VPS -->
+    <rect x="596" y="20" width="586" height="806" rx="8" class="g-vps grp"/>
+    <text x="612" y="44" class="t-grp t-vps">VPS（ConoHaなど）</text>
+    <text x="760" y="44" class="t-s">パケットフィルターで必要なポートだけ許可</text>
+
+    <rect x="612" y="58" width="556" height="756" rx="6" class="g-win grp"/>
+    <text x="626" y="80" class="t-grp t-win">Windows Server 2019以降</text>
+    <text x="818" y="80" class="t-s">Windowsファイアウォールで同じポートだけ許可</text>
+
+    <!-- 左の列 -->
+    <rect x="628" y="96" width="244" height="84" rx="5" class="node"/>
+    <text x="640" y="117" class="t-h">win-acme</text>
+    <text x="640" y="135" class="t-s">証明書の取得と自動更新</text>
+    <text x="640" y="153" class="t-s">タスクスケジューラ、証明書ストア</text>
+    <text x="640" y="170" class="t-s">確認のとき80番で応答</text>
+
+    <rect x="628" y="196" width="244" height="100" rx="5" class="node" style="stroke:var(--win);stroke-width:2"/>
+    <text x="640" y="217" class="t-h">IIS サイト simutrans-dist</text>
+    <text x="640" y="235" class="t-m">HTTP 8080 / HTTPS 8443</text>
+    <text x="640" y="254" class="t-s">静的ファイルのみ（ASP.NET等なし）</text>
+    <text x="640" y="272" class="t-s">GET・HEAD以外は拒否</text>
+    <text x="640" y="289" class="t-s">フォルダ一覧の表示はオフ</text>
+
+    <rect x="628" y="318" width="244" height="182" rx="5" class="node"/>
+    <text x="640" y="339" class="t-h">公開フォルダ</text>
+    <text x="640" y="357" class="t-m">C:\simutrans-dist</text>
+    <text x="640" y="380" class="t-m">list-xxxxxxxxxx.json</text>
+    <text x="640" y="398" class="t-m">list-xxxxxxxxxx.sig.json</text>
+    <text x="640" y="416" class="t-m">pak.NSOTRP32-xxxxxxxx\</text>
+    <text x="652" y="434" class="t-m">index.json とpaksetのファイル</text>
+    <text x="640" y="452" class="t-m">engine\&lt;版&gt;\</text>
+    <text x="652" y="470" class="t-m">index.json と本体・追加分</text>
+    <text x="640" y="488" class="t-m">web.config</text>
+
+    <rect x="628" y="600" width="244" height="108" rx="5" class="node" style="stroke:var(--win);stroke-width:2"/>
+    <text x="640" y="621" class="t-h">simutransサーバー（複数可）</text>
+    <text x="640" y="639" class="t-m">sim-WinGDI64-OTRP….exe</text>
+    <text x="640" y="657" class="t-m">-server 13353 / 8634 など</text>
+    <text x="640" y="677" class="t-s">サーバーごとにポートを分ける</text>
+    <text x="640" y="695" class="t-s">配信のポートは全サーバーで1つ</text>
+
+    <!-- 右の列 -->
+    <rect x="900" y="96" width="252" height="244" rx="5" class="node" style="stroke:var(--win);stroke-width:2"/>
+    <text x="912" y="117" class="t-h">server-setup（PowerShell 5.1）</text>
+    <text x="912" y="137" class="t-m">Setup-Server.bat</text>
+    <text x="912" y="155" class="t-m">Add-Server.bat</text>
+    <text x="912" y="173" class="t-m">Publish-Pakset.bat</text>
+    <text x="912" y="191" class="t-m">Enable-Https.bat</text>
+    <text x="912" y="209" class="t-m">Manage-SigningKey.bat</text>
+    <text x="912" y="227" class="t-m">Rename-ServerList.bat</text>
+    <text x="912" y="245" class="t-m">Edit-ServerList.ps1</text>
+    <text x="912" y="263" class="t-m">Edit-EngineFiles.ps1</text>
+    <text x="912" y="289" class="t-h">Simutrans_ServerManager.exe</text>
+    <text x="912" y="307" class="t-s">公開し直すサーバーと対象、追加で配るもの</text>
+    <text x="912" y="325" class="t-s">を画面で選ぶ。書き換えはスクリプトが行う</text>
+
+    <rect x="900" y="358" width="252" height="108" rx="5" class="node"/>
+    <text x="912" y="379" class="t-h">署名の鍵と設定（公開フォルダの外）</text>
+    <text x="912" y="399" class="t-m">%LOCALAPPDATA%\InfraLauncherServer</text>
+    <text x="924" y="417" class="t-m">signing-key.dat（DPAPIで暗号化）</text>
+    <text x="912" y="437" class="t-m">server-setup\publish-settings.json</text>
+    <text x="924" y="455" class="t-m">engine-extras.json（追加分）</text>
+
+    <rect x="900" y="484" width="252" height="104" rx="5" class="node"/>
+    <text x="912" y="505" class="t-h">サーバーが使うフォルダ</text>
+    <text x="912" y="523" class="t-m">C:\NANSSC3FP2（本番）</text>
+    <text x="912" y="541" class="t-m">C:\NANS_CC_test_…（テスト）</text>
+    <text x="912" y="559" class="t-s">本体exe、config、themes、pakset</text>
+    <text x="912" y="577" class="t-s">連動盤など追加で配るもの</text>
+
+    <rect x="900" y="740" width="252" height="62" rx="5" class="node"/>
+    <text x="912" y="761" class="t-h">リモートデスクトップ</text>
+    <text x="912" y="779" class="t-s">管理者だけ。接続元を絞るのが望ましい</text>
+    <text x="912" y="795" class="t-m">TCP 3389</text>
+
+    <!-- 線: 1 公開 -->
+    <path d="M1152,536 L1160,536 L1160,240 L1154,240" class="flow" marker-end="url(#ah)"/>
+    <path d="M1026,358 L1026,340" class="flow" marker-end="url(#ah)"/>
+    <path d="M900,300 L886,300 L886,410 L874,410" class="flow" marker-end="url(#ah)"/>
+    <g class="step"><circle cx="886" cy="356" r="11"/><text x="886" y="356">1</text></g>
+    <!-- IIS → 公開フォルダ -->
+    <path d="M750,318 L750,298" class="flow" marker-end="url(#ah)"/>
+    <!-- サーバーフォルダ → simutransサーバー -->
+    <path d="M900,566 L886,566 L886,654 L874,654" class="flow-soft" marker-end="url(#ahs)"/>
+    <text x="760" y="586" class="t-s">サーバーが読み込む</text>
+
+    <!-- 2 伝える -->
+    <path d="M473,740 L473,540" class="flow" marker-end="url(#ah)"/>
+    <path d="M394,520 L336,520" class="flow" marker-end="url(#ah)"/>
+    <g class="step"><circle cx="473" cy="620" r="11"/><text x="473" y="620">2</text></g>
+    <text x="484" y="575" class="t-s">アドレスと</text>
+    <text x="484" y="591" class="t-s">確認コード</text>
+
+    <!-- 3 取得 HTTPS -->
+    <path d="M334,262 L626,262" class="flow" marker-end="url(#ah)"/>
+    <rect x="420" y="267" width="132" height="34" class="lbl-bg"/>
+    <text x="424" y="281" class="t-lbl">HTTPS 8443</text>
+    <text x="424" y="297" class="t-s">リスト、署名、ファイル</text>
+    <g class="step"><circle cx="376" cy="262" r="11"/><text x="376" y="262">3</text></g>
+
+    <!-- DNS -->
+    <path d="M334,214 L392,228" class="flow-soft" marker-end="url(#ahs)"/>
+
+    <!-- 4 稼働確認 -->
+    <path d="M334,312 L584,312 L584,622 L626,622" class="flow" marker-end="url(#ah)"/>
+    <g class="step"><circle cx="584" cy="400" r="11"/><text x="584" y="400">4</text></g>
+    <text x="400" y="330" class="t-s">TCPでつないで稼働確認</text>
+
+    <!-- 5 ゲーム -->
+    <path d="M334,662 L626,662" class="flow" marker-end="url(#ah)"/>
+    <g class="step"><circle cx="376" cy="662" r="11"/><text x="376" y="662">5</text></g>
+    <text x="392" y="652" class="t-lbl">ゲームの通信</text>
+    <text x="392" y="680" class="t-s">TCPで直接</text>
+
+    <!-- 証明書 -->
+    <path d="M552,108 L626,128" class="flow-soft" marker-end="url(#ahs)"/>
+    <path d="M552,172 L626,150" class="flow-soft" marker-start="url(#ahs)" marker-end="url(#ahs)"/>
+    <text x="560" y="98" class="t-s" style="font-size:10.5px">取得</text>
+    <text x="560" y="194" class="t-s" style="font-size:10.5px">80番</text>
+
+    <!-- RDP -->
+    <path d="M552,771 L898,771" class="flow-soft" marker-end="url(#ahs)"/>
+    <text x="640" y="764" class="t-s">リモートデスクトップで操作</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--client);background:var(--client-bg)"></i>友人のPC</span>
+    <span><i class="sw" style="border-color:var(--net);background:var(--net-bg);border-style:dashed"></i>インターネット上の外部サービス</span>
+    <span><i class="sw" style="border-color:var(--vps);background:var(--vps-bg)"></i>VPS</span>
+    <span><i class="sw" style="border-color:var(--win);background:var(--win-bg)"></i>Windows Server</span>
+    <span>実線は主な通信、点線は補助の通信。数字は下の流れの番号</span>
+  </div>
+</section>
+
+<section>
+  <h2>流れ</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><div><b>公開する。</b>管理者がサーバー管理ツールの「公開し直す」（または<code>Publish-Pakset.bat</code>）で、公開し直すサーバーと、paksetと本体のどちらを公開し直すかを選びます。スクリプトはサーバーの使うフォルダから、許可リストに載った本体の部品と、本体フォルダごとに選んだ追加で配るもの（連動盤のデータなど）と、paksetを公開フォルダへコピーします。ファイルごとのSHA256を書いたファイル一覧（<code>index.json</code>）を作り、サーバーリストを書き換え、署名の鍵で署名し直します。本体の版の名前は、中身がよく変わる追加分を除いて決めます。</div></li>
+    <li><span class="n">2</span><div><b>伝える。</b>管理者はサーバーリストのアドレスと確認コードを、DiscordのDMなど配信サーバーとは別の経路で友人に伝えます。友人は確認コードをランチャーに手で入力し、ランチャーはそのときの公開鍵を覚えます。</div></li>
+    <li><span class="n">3</span><div><b>取得して確かめる。</b>ランチャーはHTTPSでサーバーリストと署名を取り、覚えた公開鍵で署名を確かめます。サーバーリストに書かれたSHA256でファイル一覧を、ファイル一覧のSHA256で各ファイルを確かめ、合ったものだけを、ダウンロード先のサーバーごとのフォルダへ置きます。本体の版が変わっても同じフォルダを差分で更新し、使わなくなった古い版のフォルダは確認してから片付けます。</div></li>
+    <li><span class="n">4</span><div><b>稼働を確かめる。</b>ランチャーは1分ごとに各サーバーのポートへTCPでつなぎ、稼働中か停止中かを一覧の札に出します。お知らせとメンテナンス中の表示は、サーバーリストに書かれた内容です。</div></li>
+    <li><span class="n">5</span><div><b>接続する。</b>ランチャーは本体のSHA256を確かめ直してから<code>-objects &lt;pak&gt;/ -noaddons -load net:&lt;host&gt;:&lt;port&gt;</code>でsimutransを起動し、simutransがサーバーへ直接つなぎます。ここから先の通信にランチャーは関わりません。</div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>使っているサービスと部品</h2>
+  <p>費用がかかるのはVPSだけです。ほかは無料のサービスかWindowsの標準機能です。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>区画</th><th>サービス・部品</th><th>役割</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td class="zone"><span class="chip client">友人のPC</span></td><td>Simutrans_Launcher.exe</td><td>同期、署名とSHA256の確認、稼働確認、起動</td><td>C#、.NET 10、Avalonia。.NETを入れなくても動く単一exe（約21MB）。本体とpaksetは<code>C:\Games\simutrans</code>の下にサーバーごとに1フォルダ</td></tr>
+      <tr><td class="zone"><span class="chip client">友人のPC</span></td><td>simutrans（OTRP版）</td><td>ゲーム本体</td><td>ランチャーがサーバーと同じ版を入れる</td></tr>
+      <tr><td class="zone"><span class="chip net">外部</span></td><td>ダイナミックDNS</td><td>友人が使うドメイン名をVPSのIPアドレスに向ける</td><td>例は <code>example.ddns.net</code></td></tr>
+      <tr><td class="zone"><span class="chip net">外部</span></td><td>Let's Encrypt</td><td>HTTPSの証明書を出す</td><td>無料。80番への接続で持ち主を確かめる</td></tr>
+      <tr><td class="zone"><span class="chip net">外部</span></td><td>GitHub</td><td>win-acmeを取得する</td><td>公式の配布元からHTTPSで取得し、公開されたSHA256と照合</td></tr>
+      <tr><td class="zone"><span class="chip net">外部</span></td><td>Discord（DM）</td><td>アドレスと確認コードを伝える</td><td>配信サーバーと別の経路にするのが目的。ほかの経路でもよい</td></tr>
+      <tr><td class="zone"><span class="chip vps">VPS</span></td><td>VPS（ConoHaなど）</td><td>Windows Serverを動かす</td><td>管理画面のパケットフィルター（セキュリティグループ）で必要なポートだけ許可</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>IIS（静的コンテンツ）</td><td>公開フォルダのファイルを配る</td><td>サイト名 simutrans-dist。読み出し以外は拒否、一覧表示オフ</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>Windowsファイアウォール</td><td>受け付けるポートを絞る</td><td>構築スクリプトがルールを追加</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>win-acme</td><td>証明書の取得、IISへの設定、自動更新</td><td>タスクスケジューラで更新。証明書はWindowsの証明書ストアに入る</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>DPAPI</td><td>署名の鍵を暗号化する</td><td>鍵を作ったWindowsユーザーでしか開けない</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>server-setup（PowerShell 5.1）</td><td>構築、公開（サーバーと対象を選べる）、追加で配るものの選択、署名、名前の変更</td><td>Windows標準のPowerShellで動く。バッチファイルから管理者として起動</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>Simutrans_ServerManager.exe</td><td>公開の状態の確認、お知らせとメンテナンス中の編集、追加で配るもの、公開し直す対象の選択</td><td>書き換えはserver-setupのスクリプトが行う</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>simutransサーバー</td><td>ゲームのサーバー</td><td>サーバーごとに別のポートで動かす</td></tr>
+      <tr><td class="zone"><span class="chip win">Windows</span></td><td>リモートデスクトップ</td><td>管理者がVPSを操作する</td><td>強いパスワードと、接続元の制限が望ましい</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>ポート</h2>
+  <p>VPSのパケットフィルターとWindowsファイアウォールの両方で、外からの接続を許可するポートです。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>ポート</th><th>向き</th><th>使う相手</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td class="num">TCP 80</td><td>外から</td><td>Let's Encrypt</td><td>証明書の取得と更新のときの確認。更新のため開けたままにする</td></tr>
+      <tr><td class="num">TCP 8080</td><td>外から</td><td>ランチャー</td><td>HTTPでの配信（HTTPSにする前に使う）</td></tr>
+      <tr><td class="num">TCP 8443</td><td>外から</td><td>ランチャー</td><td>HTTPSでの配信。友人に伝えるアドレスはこちら</td></tr>
+      <tr><td class="num">TCP 13353 など</td><td>外から</td><td>simutrans、ランチャー</td><td>ゲームの通信と、ランチャーの稼働確認。サーバーごとに1つ</td></tr>
+      <tr><td class="num">TCP 3389</td><td>外から</td><td>管理者</td><td>リモートデスクトップ</td></tr>
+      <tr><td class="num">TCP 443</td><td>VPSから外へ</td><td>Let's Encrypt、GitHub</td><td>win-acmeの取得と証明書の申請</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>守りの層</h2>
+  <p>外側から順に、どの仕組みが何を防ぐかです。詳しくは<code>docs/security.md</code>にあります。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>層</th><th>仕組み</th><th>防ぐもの</th></tr></thead>
+    <tbody>
+      <tr><td class="zone"><span class="chip vps">VPS</span></td><td>パケットフィルターとWindowsファイアウォールで必要なポートだけ開ける</td><td>使っていないサービスへの接続</td></tr>
+      <tr><td class="zone"><span class="chip win">IIS</span></td><td>静的ファイルのみ、GET・HEAD以外を拒否、一覧表示オフ</td><td>外からの書き込みや削除、中身の一覧</td></tr>
+      <tr><td class="zone"><span class="chip win">公開フォルダ</span></td><td>サーバーリストとpaksetのフォルダ名にランダムな文字。鍵と設定はフォルダの外</td><td>巡回プログラムによる発見、鍵や設定の流出</td></tr>
+      <tr><td class="zone"><span class="chip win">公開スクリプト</span></td><td>本体は許可リストの部品と、管理者が選んだ追加分だけ。セーブ、バッチファイル、スクリプト、ほかのexeは、追加分のフォルダの中にあっても配らない</td><td>配ってはいけないファイルの公開</td></tr>
+      <tr><td class="zone"><span class="chip win">署名</span></td><td>サーバーリストにECDSA P-256で署名。リストからファイル一覧、各ファイルまでSHA256でつなぐ</td><td>配信フォルダの書き換え、すり替えたファイル</td></tr>
+      <tr><td class="zone"><span class="chip net">通信</span></td><td>Let's Encryptの証明書でHTTPS</td><td>通信途中ののぞき見と差し替え、古いリストの送りつけ</td></tr>
+      <tr><td class="zone"><span class="chip client">ランチャー</span></td><td>確認コードを人が入力して公開鍵を固定。コードは画面に出さない</td><td>偽のサーバーリスト</td></tr>
+      <tr><td class="zone"><span class="chip client">ランチャー</span></td><td>本体の初回起動を承認、起動前にSHA256を再確認、-noaddons</td><td>知らないexeの実行、インストール後の書き換え</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>simutrans-infra-launcher リポジトリの設計（README.md、docs/security.md、server-setup/README.md）をもとに作成。2026年12月時点。</footer>
+</div>
+</body></html>

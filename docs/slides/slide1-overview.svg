@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2329"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5a65"/></marker></defs>
+<rect width="1920" height="1080" fill="#ffffff"/><rect x="30" y="30" width="590" height="850" rx="14" fill="#eaf1fa" stroke="#2563a8" stroke-width="3"/>
+<text x="54" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#2563a8">友人のPC</text>
+<rect x="650" y="30" width="330" height="850" rx="14" fill="#eef0f2" stroke="#5b6570" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="674" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#5b6570">インターネット</text>
+<rect x="1010" y="30" width="880" height="850" rx="14" fill="#f0f7f2" stroke="#2e7d4f" stroke-width="3"/>
+<text x="1034" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#2e7d4f">VPS（Windows Server）</text>
+<rect x="55" y="110" width="540" height="156" rx="10" fill="#fff" stroke="#2563a8" stroke-width="3"/>
+<text x="77" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">ランチャー</text>
+<text x="77" y="201" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">署名とSHA256を確かめて同期</text>
+<text x="77" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">稼働確認、simutransの起動</text>
+<rect x="55" y="300" width="540" height="156" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="348" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">ダウンロード先</text>
+<text x="77" y="391" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\Games\simutrans\</text>
+<text x="77" y="430" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーごとに1フォルダを更新</text>
+<rect x="55" y="500" width="540" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="548" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">遊ぶ人</text>
+<text x="77" y="591" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">確認コードを手で入力して登録</text>
+<rect x="55" y="720" width="540" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="768" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">simutrans（クライアント）</text>
+<text x="77" y="811" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーへ直接つなぐ</text>
+<rect x="670" y="290" width="290" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="692" y="338" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">Let&#x27;s Encrypt</text>
+<text x="692" y="381" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">HTTPSの証明書</text>
+<rect x="670" y="425" width="290" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="692" y="473" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">管理者のPC</text>
+<text x="692" y="516" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">鍵のバックアップ</text>
+<rect x="670" y="575" width="290" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="692" y="623" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">Discord（DM）</text>
+<text x="692" y="666" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">配信とは別の経路</text>
+<rect x="1035" y="110" width="410" height="156" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1057" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">IIS（配信だけ）</text>
+<text x="1057" y="201" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">HTTPS 8443</text>
+<text x="1057" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">読み出しだけを許可</text>
+<rect x="1035" y="300" width="410" height="195" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="1057" y="348" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">公開フォルダ</text>
+<text x="1057" y="391" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">署名つきサーバーリスト</text>
+<text x="1057" y="430" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">pakset、本体、追加分</text>
+<text x="1057" y="469" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">ファイル一覧（SHA256）</text>
+<rect x="1035" y="720" width="410" height="117" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1057" y="768" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">simutransサーバー</text>
+<text x="1057" y="811" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーごとにポート</text>
+<rect x="1475" y="110" width="390" height="195" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1497" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">公開の道具</text>
+<text x="1497" y="201" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">server-setupのスクリプト</text>
+<text x="1497" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバー管理ツール</text>
+<text x="1497" y="279" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">公開し直す、署名する</text>
+<rect x="1475" y="340" width="390" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="1497" y="388" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">署名の鍵</text>
+<text x="1497" y="431" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">DPAPIで暗号化</text>
+<rect x="1475" y="500" width="390" height="156" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="1497" y="548" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">サーバーのフォルダ</text>
+<text x="1497" y="591" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">本体、pakset</text>
+<text x="1497" y="630" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">連動盤など追加分</text>
+<path d="M1475,250 L1460,250 L1460,400 L1448,400" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<circle cx="1460" cy="325" r="22" fill="#d9730d"/><text x="1460" y="334" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">1</text>
+<path d="M1670,340 L1670,312" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1865,580 L1878,580 L1878,200 L1868,200" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1240,300 L1240,272" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1475,620 L1460,620 L1460,780 L1448,780" fill="none" stroke="#4f5a65" stroke-width="2.5" stroke-dasharray="9 7" marker-end="url(#ms)"/>
+<path d="M815,543 L815,573" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M670,600 L598,600" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<circle cx="632" cy="600" r="22" fill="#d9730d"/><text x="632" y="609" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">2</text>
+<path d="M595,165 L1032,165" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<circle cx="632" cy="165" r="22" fill="#d9730d"/><text x="632" y="174" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">3</text>
+<text x="670" y="150" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="500" fill="#1d2329">HTTPS 8443</text>
+<path d="M595,245 L995,245 L995,760 L1032,760" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<circle cx="632" cy="245" r="22" fill="#d9730d"/><text x="632" y="254" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">4</text>
+<text x="670" y="232" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="500" fill="#1d2329">稼働確認</text>
+<path d="M595,800 L1032,800" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<circle cx="632" cy="800" r="22" fill="#d9730d"/><text x="632" y="809" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">5</text>
+<text x="670" y="788" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="500" fill="#1d2329">ゲームの通信</text>
+<circle cx="62" cy="926" r="22" fill="#d9730d"/><text x="62" y="935" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">1</text>
+<text x="98" y="935" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#1d2329">公開する</text>
+<text x="228" y="935" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">管理者が公開し直すと、公開フォルダに置いて署名する</text>
+<circle cx="62" cy="974" r="22" fill="#d9730d"/><text x="62" y="983" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">2</text>
+<text x="98" y="983" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#1d2329">伝える</text>
+<text x="228" y="983" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">アドレスと確認コードを、配信とは別の経路で伝える</text>
+<circle cx="62" cy="1022" r="22" fill="#d9730d"/><text x="62" y="1031" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">3</text>
+<text x="98" y="1031" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#1d2329">取得する</text>
+<text x="228" y="1031" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">ランチャーが署名とSHA256を確かめてから置く</text>
+<circle cx="1012" cy="926" r="22" fill="#d9730d"/><text x="1012" y="935" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">4</text>
+<text x="1048" y="935" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#1d2329">稼働確認</text>
+<text x="1178" y="935" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">1分ごとにサーバーのポートへつなぐ</text>
+<circle cx="1012" cy="974" r="22" fill="#d9730d"/><text x="1012" y="983" text-anchor="middle" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#fff">5</text>
+<text x="1048" y="983" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" font-weight="700" fill="#1d2329">接続する</text>
+<text x="1178" y="983" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">simutransがサーバーへ直接つなぐ</text></svg>
