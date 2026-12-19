@@ -13,7 +13,7 @@
 <text x="77" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">稼働確認、simutransの起動</text>
 <rect x="55" y="300" width="540" height="156" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
 <text x="77" y="348" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">ダウンロード先</text>
-<text x="77" y="391" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\Games\simutrans\</text>
+<text x="77" y="391" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\Simutrans_Launcher\</text>
 <text x="77" y="430" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーごとに1フォルダを更新</text>
 <rect x="55" y="500" width="540" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
 <text x="77" y="548" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">遊ぶ人</text>

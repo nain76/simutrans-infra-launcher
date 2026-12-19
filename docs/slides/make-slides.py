@@ -57,7 +57,7 @@ s.zone(30, 30, 590, 850, '友人のPC', C['client'], C['client_bg'])
 s.zone(650, 30, 330, 850, 'インターネット', C['net'], C['net_bg'], dash=True)
 s.zone(1010, 30, 880, 850, 'VPS（Windows Server）', C['vps'], C['vps_bg'])
 s.box(55, 110, 540, 'ランチャー', ['署名とSHA256を確かめて同期', '稼働確認、simutransの起動'], accent=C['client'])
-s.box(55, 300, 540, 'ダウンロード先', ['`C:\\Games\\simutrans\\', 'サーバーごとに1フォルダを更新'])
+s.box(55, 300, 540, 'ダウンロード先', ['`C:\\Simutrans_Launcher\\', 'サーバーごとに1フォルダを更新'])
 s.box(55, 500, 540, '遊ぶ人', ['確認コードを手で入力して登録'])
 s.box(55, 720, 540, 'simutrans（クライアント）', ['サーバーへ直接つなぐ'])
 s.box(670, 290, 290, "Let's Encrypt", ['HTTPSの証明書'])
@@ -101,7 +101,7 @@ s.box(55, 110, 640, 'Simutrans_Launcher.exe', ['サーバーリストの署名�
       '変わったファイルだけを落とす', '1分ごとに稼働確認', 'プレイヤー名をsimuconf.tabに書く', '-noaddons を付けて起動'], accent=C['client'])
 s.box(55, 535, 640, '遊ぶ人', ['確認コードを手で入力して登録', '本体の初回起動時に配布元を承認'])
 s.box(55, 735, 640, 'ランチャーのデータ', ['`%LOCALAPPDATA%\\InfraLauncher\\', 'settings.json（登録した公開鍵）', 'installed.json、logs\\sync.log'])
-s.box(730, 110, 725, 'ダウンロード先', ['`C:\\Games\\simutrans\\', '`  friends-a-3f9k2a\\   本番', '`    sim-WinGDI64-OTRPv62_0_3.exe',
+s.box(730, 110, 725, 'ダウンロード先', ['`C:\\Simutrans_Launcher\\', '`  friends-a-3f9k2a\\   本番', '`    sim-WinGDI64-OTRPv62_0_3.exe',
       '`    config\\simuconf.tab', '`    pak.NSOTRP32\\', '`    interlockingpanel\\', '`  test-3f9k2a\\        テスト'], size=26)
 s.box(730, 535, 725, '更新のしかた', ['サーバーごとに1つのフォルダを差分で更新', '版が変わってもフォルダは増えない',
       'simuconf.tabは同期で上書きしない', '古い版のフォルダは確認してから片付け', 'セーブなど自分で置いたファイルは消さない'])

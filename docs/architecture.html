@@ -87,7 +87,7 @@ footer { color: var(--muted); font-size: 13px; }
 <div class="wrap">
 <header>
   <h1>Simutrans配信基盤の構成図</h1>
-  <p>友人のPCのランチャー、インターネット上のサービス、VPS上のWindows Serverの3つの区画で、何がどこで動き、どの経路でつながるかをまとめた図です。2026年12月時点の設計で、設定値は既定値（配信8080、HTTPS 8443、公開フォルダ<code>C:\simutrans-dist</code>、友人のダウンロード先<code>C:\Games\simutrans</code>）で描いています。</p>
+  <p>友人のPCのランチャー、インターネット上のサービス、VPS上のWindows Serverの3つの区画で、何がどこで動き、どの経路でつながるかをまとめた図です。2026年12月時点の設計で、設定値は既定値（配信8080、HTTPS 8443、公開フォルダ<code>C:\simutrans-dist</code>、友人のダウンロード先<code>C:\Simutrans_Launcher</code>）で描いています。</p>
 </header>
 
 <section>
@@ -119,7 +119,7 @@ footer { color: var(--muted); font-size: 13px; }
 
     <rect x="36" y="338" width="298" height="126" rx="5" class="node"/>
     <text x="48" y="360" class="t-h">ダウンロード先（サーバーごとに1フォルダ）</text>
-    <text x="48" y="378" class="t-m">C:\Games\simutrans\friends-a-3f9k2a\</text>
+    <text x="48" y="378" class="t-m">C:\Simutrans_Launcher\friends-a-3f9k2a\</text>
     <text x="48" y="398" class="t-s">本体（許可リストの部品と追加で配るもの）</text>
     <text x="48" y="416" class="t-s">pakset（本体フォルダの中）、simuconf.tabは残す</text>
     <text x="48" y="434" class="t-s">版が変わっても同じフォルダを差分で更新</text>
@@ -314,7 +314,7 @@ footer { color: var(--muted); font-size: 13px; }
   <table>
     <thead><tr><th>区画</th><th>サービス・部品</th><th>役割</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td class="zone"><span class="chip client">友人のPC</span></td><td>Simutrans_Launcher.exe</td><td>同期、署名とSHA256の確認、稼働確認、起動</td><td>C#、.NET 10、Avalonia。.NETを入れなくても動く単一exe（約21MB）。本体とpaksetは<code>C:\Games\simutrans</code>の下にサーバーごとに1フォルダ</td></tr>
+      <tr><td class="zone"><span class="chip client">友人のPC</span></td><td>Simutrans_Launcher.exe</td><td>同期、署名とSHA256の確認、稼働確認、起動</td><td>C#、.NET 10、Avalonia。.NETを入れなくても動く単一exe（約21MB）。本体とpaksetは<code>C:\Simutrans_Launcher</code>の下にサーバーごとに1フォルダ</td></tr>
       <tr><td class="zone"><span class="chip client">友人のPC</span></td><td>simutrans（OTRP版）</td><td>ゲーム本体</td><td>ランチャーがサーバーと同じ版を入れる</td></tr>
       <tr><td class="zone"><span class="chip net">外部</span></td><td>ダイナミックDNS</td><td>友人が使うドメイン名をVPSのIPアドレスに向ける</td><td>例は <code>example.ddns.net</code></td></tr>
       <tr><td class="zone"><span class="chip net">外部</span></td><td>Let's Encrypt</td><td>HTTPSの証明書を出す</td><td>無料。80番への接続で持ち主を確かめる</td></tr>
