@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2329"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5a65"/></marker></defs>
+<rect width="1920" height="1080" fill="#ffffff"/><rect x="30" y="30" width="1860" height="950" rx="14" fill="#f0f7f2" stroke="#2e7d4f" stroke-width="3"/>
+<text x="54" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#2e7d4f">VPS（Windows Server 2019以降）</text>
+<text x="54" y="116" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="22" fill="#4f5a65">パケットフィルターとWindowsファイアウォールで、必要なポートだけ許可</text>
+<rect x="55" y="130" width="560" height="234" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="77" y="178" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">IIS サイト simutrans-dist</text>
+<text x="77" y="221" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">HTTP 8080 / HTTPS 8443</text>
+<text x="77" y="260" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">静的ファイルだけを配る</text>
+<text x="77" y="299" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">GET・HEAD以外は拒否</text>
+<text x="77" y="338" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">フォルダ一覧の表示はオフ</text>
+<rect x="55" y="470" width="560" height="156" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="518" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">win-acme</text>
+<text x="77" y="561" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">Let&#x27;s Encryptの証明書を取得</text>
+<text x="77" y="600" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">タスクで自動更新（80番で確認）</text>
+<rect x="55" y="720" width="560" height="156" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="77" y="768" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">simutransサーバー（複数可）</text>
+<text x="77" y="811" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーごとにポートを分ける</text>
+<text x="77" y="850" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">例: 13353、8634</text>
+<rect x="660" y="130" width="600" height="312" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="682" y="178" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">公開フォルダ</text>
+<text x="682" y="221" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\simutrans-dist\</text>
+<text x="710" y="260" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">list-xxxxxxxxxx.json</text>
+<text x="710" y="299" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">list-xxxxxxxxxx.sig.json</text>
+<text x="710" y="338" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">pak.NSOTRP32-xxxxxxxx\</text>
+<text x="710" y="377" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">engine\&lt;版&gt;\</text>
+<text x="710" y="416" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">web.config</text>
+<rect x="660" y="570" width="600" height="234" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="682" y="618" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">サーバーのフォルダ</text>
+<text x="682" y="661" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\NANSSC3FP2\        本番</text>
+<text x="682" y="700" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\NANS_CC_test_…\  テスト</text>
+<text x="682" y="739" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">本体exe、config、pakset</text>
+<text x="682" y="778" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">連動盤など追加で配るもの</text>
+<rect x="1305" y="130" width="560" height="330" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1327" y="178" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">server-setup（PowerShell 5.1）</text>
+<text x="1327" y="218" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Setup-Server.bat</text>
+<text x="1327" y="254" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Add-Server.bat</text>
+<text x="1327" y="290" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Publish-Pakset.bat</text>
+<text x="1327" y="326" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Enable-Https.bat</text>
+<text x="1327" y="362" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Manage-SigningKey.bat</text>
+<text x="1327" y="398" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Rename-ServerList.bat</text>
+<text x="1327" y="434" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">Edit-EngineFiles.ps1</text>
+<rect x="1305" y="500" width="560" height="195" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="1327" y="548" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">サーバー管理ツール</text>
+<text x="1327" y="591" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">公開し直すサーバーと対象を選ぶ</text>
+<text x="1327" y="630" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">追加で配るものを選ぶ</text>
+<text x="1327" y="669" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">お知らせ、メンテナンス中</text>
+<rect x="1305" y="730" width="560" height="195" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="1327" y="778" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">署名の鍵と設定</text>
+<text x="1327" y="821" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">signing-key.dat（DPAPI）</text>
+<text x="1327" y="860" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">publish-settings.json</text>
+<text x="1327" y="899" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">engine-extras.json</text>
+<path d="M1305,300 L1262,300" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M660,300 L617,300" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1260,620 L1283,620 L1283,400 L1303,400" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1585,500 L1585,462" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1585,730 L1585,697" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M660,700 L640,700 L640,800 L617,800" fill="none" stroke="#4f5a65" stroke-width="2.5" stroke-dasharray="9 7" marker-end="url(#ms)"/>
+<text x="55" y="1010" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="400" fill="#4f5a65">スクリプトはサーバーのフォルダを読み、公開フォルダに置いて署名する。IISは公開フォルダを配るだけ。管理ツールはスクリプトを呼ぶ。</text></svg>

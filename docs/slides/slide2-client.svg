@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2329"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5a65"/></marker></defs>
+<rect width="1920" height="1080" fill="#ffffff"/><rect x="30" y="30" width="1450" height="1020" rx="14" fill="#eaf1fa" stroke="#2563a8" stroke-width="3"/>
+<text x="54" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#2563a8">友人のPC（Windows）</text>
+<rect x="1510" y="30" width="380" height="1020" rx="14" fill="#f0f7f2" stroke="#2e7d4f" stroke-width="3"/>
+<text x="1534" y="80" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="34" font-weight="700" fill="#2e7d4f">VPS</text>
+<rect x="55" y="110" width="640" height="312" rx="10" fill="#fff" stroke="#2563a8" stroke-width="3"/>
+<text x="77" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">Simutrans_Launcher.exe</text>
+<text x="77" y="201" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーリストの署名を確かめる</text>
+<text x="77" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">ファイル一覧と各ファイルのSHA256を照合</text>
+<text x="77" y="279" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">変わったファイルだけを落とす</text>
+<text x="77" y="318" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">1分ごとに稼働確認</text>
+<text x="77" y="357" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">プレイヤー名をsimuconf.tabに書く</text>
+<text x="77" y="396" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">-noaddons を付けて起動</text>
+<rect x="55" y="535" width="640" height="156" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="583" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">遊ぶ人</text>
+<text x="77" y="626" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">確認コードを手で入力して登録</text>
+<text x="77" y="665" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">本体の初回起動時に配布元を承認</text>
+<rect x="55" y="735" width="640" height="195" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="77" y="783" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">ランチャーのデータ</text>
+<text x="77" y="826" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">%LOCALAPPDATA%\InfraLauncher\</text>
+<text x="77" y="865" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">settings.json（登録した公開鍵）</text>
+<text x="77" y="904" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">installed.json、logs\sync.log</text>
+<rect x="730" y="110" width="725" height="351" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="752" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">ダウンロード先</text>
+<text x="752" y="201" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">C:\Games\simutrans\</text>
+<text x="780" y="240" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">friends-a-3f9k2a\   本番</text>
+<text x="808" y="279" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">sim-WinGDI64-OTRPv62_0_3.exe</text>
+<text x="808" y="318" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">config\simuconf.tab</text>
+<text x="808" y="357" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">pak.NSOTRP32\</text>
+<text x="808" y="396" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">interlockingpanel\</text>
+<text x="780" y="435" font-family="'JetBrains Mono','Noto Sans Mono CJK JP','Consolas',monospace" font-size="24" fill="#1d2329" xml:space="preserve">test-3f9k2a\        テスト</text>
+<rect x="730" y="535" width="725" height="273" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="752" y="583" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">更新のしかた</text>
+<text x="752" y="626" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバーごとに1つのフォルダを差分で更新</text>
+<text x="752" y="665" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">版が変わってもフォルダは増えない</text>
+<text x="752" y="704" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">simuconf.tabは同期で上書きしない</text>
+<text x="752" y="743" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">古い版のフォルダは確認してから片付け</text>
+<text x="752" y="782" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">セーブなど自分で置いたファイルは消さない</text>
+<rect x="730" y="880" width="725" height="117" rx="10" fill="#fff" stroke="#b9c2ca" stroke-width="2"/>
+<text x="752" y="928" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">simutrans（クライアント）</text>
+<text x="752" y="971" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">ランチャーが起動し、サーバーへ直接つなぐ</text>
+<rect x="1530" y="110" width="340" height="195" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1552" y="158" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">配信（IIS）</text>
+<text x="1552" y="201" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">HTTPS 8443</text>
+<text x="1552" y="240" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">リスト、署名、</text>
+<text x="1552" y="279" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">ファイル</text>
+<rect x="1530" y="880" width="340" height="117" rx="10" fill="#fff" stroke="#0f6e83" stroke-width="3"/>
+<text x="1552" y="928" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="30" font-weight="700" fill="#1d2329">simutrans</text>
+<text x="1552" y="971" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="26" fill="#4f5a65" xml:space="preserve">サーバー</text>
+<path d="M1530,200 L1490,200 L1490,98 L380,98 L380,108" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<text x="760" y="88" font-family="'IBM Plex Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic UI',sans-serif" font-size="24" font-weight="500" fill="#1d2329">HTTPSで取得</text>
+<path d="M695,250 L728,250" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/>
+<path d="M1455,950 L1528,950" fill="none" stroke="#1d2329" stroke-width="3" marker-end="url(#m)"/></svg>

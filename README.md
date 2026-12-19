@@ -13,6 +13,8 @@ Simutrans本体とは別のリポジトリで、本体のコードは変更し�
 
 ![全体の構成図](docs/architecture.png)
 
+スライドに貼る用に、文字を大きくして3枚に分けた図（16:9）も[docs/slides](docs/slides)にあります（全体、友人のPC、サーバー）。
+
 詳しくは[設計メモ](docs/design-spec.md)を見てください。
 
 ## ガイド
