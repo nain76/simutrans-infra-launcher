@@ -19,7 +19,8 @@ public enum SyncMethod { Zip, FileIndex }
 /// DeleteUnknownは一覧にないファイルを片付けるか（paksetは片付ける。本体はランチャーが入れたものだけ片付ける）。
 public sealed record SyncItem(SyncItemKind Kind, string Label, string Url, string Sha256, string TargetDir, bool Needed,
     SyncMethod Method = SyncMethod.Zip, string? ExePath = null,
-    IReadOnlyCollection<string>? Components = null, string? Selection = null, bool DeleteUnknown = true);
+    IReadOnlyCollection<string>? Components = null, string? Selection = null, bool DeleteUnknown = true,
+    IReadOnlyCollection<string>? KnownComponents = null);
 
 /// <summary>サーバー1つ分の同期計画。</summary>
 public sealed record SyncPlan(ServerEntry Server, string ExePath, string PaksetFolder, IReadOnlyList<SyncItem> Items)
@@ -297,7 +298,8 @@ public sealed class SyncService(InstallLayout layout, HttpClient http)
                 var selection = options?.Components is { } c ? "custom:" + string.Join(',', c.Order(StringComparer.Ordinal)) : "recommended";
                 var needed = !File.Exists(exe) || !SameHash(record, build.IndexSha256!) || record?.Selection != selection || exeChanged;
                 items.Add(new SyncItem(SyncItemKind.Engine, engineLabel, build.IndexUrl!, build.IndexSha256!, engineDir, needed, SyncMethod.FileIndex,
-                    ExePath: exe, Components: options?.Components, Selection: selection, DeleteUnknown: false));
+                    ExePath: exe, Components: options?.Components, Selection: selection, DeleteUnknown: false,
+                    KnownComponents: options?.KnownComponents));
             }
             else
             {

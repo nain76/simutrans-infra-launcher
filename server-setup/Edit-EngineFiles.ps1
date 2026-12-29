@@ -94,7 +94,7 @@ function Get-Candidates([string] $folder, $extra) {
             $candidates[$key] = [pscustomobject]@{ Kind = 'folder'; Name = $item.Name; Selected = ($selectedFolders -contains $key) }
         }
         else {
-            if ($item.Extension -ieq '.dll' -or (Test-Like $item.Name $EngineNeverFiles) -or (Test-Like $item.Name $ownedPatterns)) { continue }
+            if ($item.Extension -ieq '.dll' -or (Test-Like $item.Name $EngineNeverFiles) -or (Test-Like $item.Name $EngineNeverRootFiles) -or (Test-Like $item.Name $ownedPatterns)) { continue }
             $candidates[$key] = [pscustomobject]@{ Kind = 'file'; Name = $item.Name; Selected = ($selectedFiles -contains $key) }
         }
     }

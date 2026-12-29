@@ -94,7 +94,9 @@ public partial class InstallOptionsWindow : Window
             choice.SetMode(custom);
             if (custom && !choice.Component.Required)
             {
-                choice.IsChecked = current!.Components!.Contains(choice.Component.Id);
+                // 選んだときになかった部品（あとからサーバーが足したもの）は、推奨なら印を付けておく（同期でもそう扱う）
+                choice.IsChecked = current!.Components!.Contains(choice.Component.Id)
+                    || choice.Component.Recommended && ComponentSelection.IsNew(choice.Component.Id, current.KnownComponents);
             }
         }
         (custom ? CustomRadio : RecommendedRadio).IsChecked = true;
@@ -125,7 +127,8 @@ public partial class InstallOptionsWindow : Window
             return;
         }
         var selected = CustomRadio.IsChecked == true ? _choices.Where(c => c.IsChecked).Select(c => c.Component.Id).ToList() : null;
-        var total = ComponentSelection.SelectFiles(_engineIndex, selected).Sum(f => f.Size);
+        // 画面の部品はすべて選んだ（外した）ものとして数える
+        var total = ComponentSelection.SelectFiles(_engineIndex, selected, _choices.Select(c => c.Component.Id).ToList()).Sum(f => f.Size);
         TotalText.Text = _paksetBytes is { } pakset ? ComponentChoice.Format(total + pakset) : $"{ComponentChoice.Format(total)} ＋pakset";
         PaksetSizeText.Text = _paksetBytes is { } p ? $"{ComponentChoice.Format(p)}（{_paksetName}）" : $"サイズ不明（{_paksetName}・zipでまとめて配布）";
         EngineSizeText.Text = $"{ComponentChoice.Format(total)}（上で選んだ部品）";
@@ -169,6 +172,7 @@ public partial class InstallOptionsWindow : Window
             Components = CustomRadio.IsChecked == true
                 ? _choices.Where(c => c.IsChecked && !c.Component.Required).Select(c => c.Component.Id).ToList()
                 : null,
+            KnownComponents = CustomRadio.IsChecked == true ? _choices.Select(c => c.Component.Id).ToList() : null,
         };
         Close(true);
     }

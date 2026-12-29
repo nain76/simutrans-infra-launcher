@@ -164,16 +164,19 @@ foreach ($item in Get-ChildItem -LiteralPath $src -Force) {
             if ($isPakset) { $paksetFolders += $item.Name } else { $skippedFolders += $item.Name }
             continue
         }
+        $hiddenInside = 0
         foreach ($f in Get-ChildItem -LiteralPath $item.FullName -Recurse -File -Force) {
-            if (Test-SkipOsFile $f $src) { continue }
+            if (Test-SkipOsFile $f $src) { $hiddenInside++; continue }
             # フォルダの中でも、スクリプトやexeなどは配らない
             if (Test-Like $f.Name $NeverFiles) { $neverFileItems += $f.FullName.Substring($src.Length + 1).Replace('\', '/'); continue }
             $files += [pscustomobject]@{ Rel = $f.FullName.Substring($src.Length + 1).Replace('\', '/'); File = $f; Component = $owner.Id }
         }
+        # 隠しファイルとWindowsが作るファイル（desktop.iniなど）は配らない。黙って外すと気づけないので、件数を出す
+        if ($hiddenInside -gt 0) { $skippedInside += "$($item.Name)の中の隠しファイルとWindowsが作るファイル $hiddenInside 件（配りたいときは隠し属性を外す）" }
     }
     elseif ($item.Name -ne $exeName) {
         $isDll = $item.Extension -ieq '.dll'
-        if (-not $isDll -and (Test-Like $item.Name $NeverFiles)) { $neverFileItems += $item.Name; continue }
+        if (-not $isDll -and ((Test-Like $item.Name $NeverFiles) -or (Test-Like $item.Name $EngineNeverRootFiles))) { $neverFileItems += $item.Name; continue }
         $owner = @($components | Where-Object { Test-Like $item.Name $_.Files })[0]
         if ($owner) { $files += [pscustomobject]@{ Rel = $item.Name; File = $item; Component = $owner.Id } }
         else { $skippedFiles += $item.Name }
@@ -202,7 +205,7 @@ if ($paksetFolders.Count -gt 0) {
     Write-Host ("   paksetとして別に配るもの（本体には含めず、友人のPCでは本体のフォルダの中に置かれる）: {0}" -f ($paksetFolders -join ', '))
 }
 if ($skippedFolders.Count + $skippedFiles.Count + $skippedInside.Count -gt 0) {
-    Write-Host "   配らないもの（設定に書いていないため。配りたいときはサーバー管理ツールの「追加で配るもの」で選ぶ）"
+    Write-Host "   配らないもの（設定に書いていないもの、隠しファイルなど。部品にないものを配りたいときはサーバー管理ツールの「追加で配るもの」で選ぶ）"
     Write-NameList 'フォルダ' $skippedFolders
     Write-NameList 'ファイル' $skippedFiles
     foreach ($inside in $skippedInside) { Write-Host "     $inside" }

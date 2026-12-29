@@ -58,7 +58,7 @@ internal sealed class FileIndexSync(InstallLayout layout, HttpClient http)
         var exeRel = item.ExePath is null ? null : Path.GetRelativePath(target, item.ExePath).Replace('\\', '/');
         var index = await LoadIndexAsync(item.Url, item.Sha256, item.Label, exeRel, ct);
         var indexUri = new Uri(item.Url);
-        var wanted = ComponentSelection.SelectFiles(index, item.Components).Where(f => !IsIgnored(f.Path)).ToList();
+        var wanted = ComponentSelection.SelectFiles(index, item.Components, item.KnownComponents).Where(f => !IsIgnored(f.Path)).ToList();
         var state = InstalledState.Load(layout);
         var record = state.Get(target);
         var managed = record is not null;

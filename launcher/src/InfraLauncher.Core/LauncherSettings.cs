@@ -80,6 +80,12 @@ public sealed class InstallOptions
     public string? InstallRoot { get; set; }
     public List<string>? Components { get; set; }
 
+    /// <summary>
+    /// 「カスタム」を選んだときに画面にあった部品。これにない部品（あとからサーバーが足したもの）は、推奨なら落とす。
+    /// 記録のない以前の設定では、サーバーが追加したもの（extra）だけを、あとから足された部品として扱う。
+    /// </summary>
+    public List<string>? KnownComponents { get; set; }
+
     [System.Text.Json.Serialization.JsonIgnore]
     public bool IsCustom => Components is not null;
 }

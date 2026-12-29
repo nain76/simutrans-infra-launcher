@@ -33,9 +33,11 @@ public sealed class EngineComponentsTests : IDisposable
     ];
 
     /// <summary>本体のファイルを置き、部品付きの一覧を作って、それを指すサーバー情報を返す。</summary>
-    private ServerEntry Publish(params (string Path, string Content, string Component)[] files)
+    private ServerEntry Publish(params (string Path, string Content, string Component)[] files) => PublishWith(Components, files);
+
+    private ServerEntry PublishWith(IndexComponent[] components, params (string Path, string Content, string Component)[] files)
     {
-        var index = new PaksetIndex { SchemaVersion = 1, Components = Components.ToList() };
+        var index = new PaksetIndex { SchemaVersion = 1, Components = components.ToList() };
         foreach (var (path, content, component) in files)
         {
             var bytes = Encoding.UTF8.GetBytes(content);
@@ -86,6 +88,42 @@ public sealed class EngineComponentsTests : IDisposable
         File.Delete(conf);
         await _service.SyncServerAsync(server, settings);
         Assert.Equal("conf", File.ReadAllText(conf));
+    }
+
+    [Fact]
+    public async Task CustomSelectionGetsRecommendedComponentsAddedLater()
+    {
+        var settings = new LauncherSettings();
+        // カスタムで音楽を外した。そのときサーバーが追加したもの（extra）はまだなかった
+        var custom = new InstallOptions { Components = ["maps"], KnownComponents = ["core", "music", "maps"] };
+        await _service.SyncServerAsync(Default(), settings, options: custom);
+
+        // あとからサーバーが推奨の extra を足した。カスタムの人にも届き、外した音楽は落とさない
+        var withExtra = PublishWith([.. Components, new IndexComponent { Id = "extra", Name = "サーバーが追加したもの", Recommended = true }],
+            ("sim.exe", "exe", "core"), ("config/simuconf.tab", "conf", "core"), ("music/a.ogg", "music", "music"),
+            ("maps/map.png", "map", "maps"), ("interlockingpanel/index.json", "panel", "extra"));
+        await _service.SyncServerAsync(withExtra, settings, options: custom);
+        var dir = _layout.EngineDir("s");
+        Assert.Equal("panel", File.ReadAllText(Path.Combine(dir, "interlockingpanel", "index.json")));
+        Assert.False(File.Exists(Path.Combine(dir, "music", "a.ogg")));
+
+        // extra があるときに選んで外した人には落とさない
+        var declined = new InstallOptions { Components = ["maps"], KnownComponents = ["core", "music", "maps", "extra"] };
+        await _service.SyncServerAsync(withExtra, settings, options: declined);
+        Assert.False(File.Exists(Path.Combine(dir, "interlockingpanel", "index.json")));
+    }
+
+    [Fact]
+    public void OlderCustomSettingsTreatOnlyServerExtraAsNew()
+    {
+        var index = new PaksetIndex
+        {
+            SchemaVersion = 1,
+            Components = [.. Components, new IndexComponent { Id = "extra", Name = "x", Recommended = true }],
+            Files = [new PaksetFile { Path = "a.ogg", Component = "music" }, new PaksetFile { Path = "p/x.json", Component = "extra" }],
+        };
+        // 画面にあった部品の記録がない以前の設定: 推奨の音楽は外したまま、サーバーが追加したものは落とす
+        Assert.Equal(["p/x.json"], ComponentSelection.SelectFiles(index, ["maps"]).Select(f => f.Path));
     }
 
     [Fact]

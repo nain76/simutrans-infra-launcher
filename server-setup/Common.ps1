@@ -202,7 +202,10 @@ function Get-EngineSource([string] $paksetSource) {
 $EngineNeverFolders = @('save', 'screenshot', 'addons')
 $EngineNeverFiles = @('*.bat', '*.cmd', '*.ps1', '*.psm1', '*.psd1', '*.ps1xml', '*.vbs', '*.vbe', '*.js', '*.jse', '*.wsf', '*.wsh',
     '*.hta', '*.lnk', '*.url', '*.reg', '*.pif', '*.sct', '*.msc', '*.cpl', '*.jar', '*.sh', '*.py', '*.app', '*.so', '*.dylib',
-    '*.exe', '*.com', '*.scr', '*.msi', '*.msp', '*.dll', '*.sve', '*.sv_', '*.log', 'settings.xml', '*pwdhash*', 'index.json', 'web.config')
+    '*.exe', '*.com', '*.scr', '*.msi', '*.msp', '*.dll', '*.sve', '*.sv_', '*.log', 'settings.xml', '*pwdhash*', 'web.config')
+# 本体フォルダの直下でだけ配らないもの（公開フォルダの一番上に置くファイル一覧と取り違えないため）。
+# web.config はフォルダの中にあってもIISがそのフォルダの設定として読むので、どこにあっても配らない（上の一覧）
+$EngineNeverRootFiles = @('index.json')
 
 <#
   本体フォルダごとに追加で配るもの（連動盤のデータなど）。サーバー管理ツールの「追加で配るもの」で選ぶ。
