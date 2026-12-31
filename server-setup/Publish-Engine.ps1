@@ -167,8 +167,10 @@ foreach ($item in Get-ChildItem -LiteralPath $src -Force) {
         $hiddenInside = 0
         foreach ($f in Get-ChildItem -LiteralPath $item.FullName -Recurse -File -Force) {
             if (Test-SkipOsFile $f $src) { $hiddenInside++; continue }
-            # フォルダの中でも、スクリプトやexeなどは配らない
-            if (Test-Like $f.Name $NeverFiles) { $neverFileItems += $f.FullName.Substring($src.Length + 1).Replace('\', '/'); continue }
+            # フォルダの中でも、スクリプトやexeなどは配らない。ただし「追加で配るもの」で選んだフォルダの中の .js（信号連動盤の画面など）は配る。
+            # ランチャーも同じ条件（部品 extra のフォルダの中）でだけ受け取る
+            $extraScript = $owner.Id -eq $EngineExtraId -and $f.Extension -ieq '.js'
+            if (-not $extraScript -and (Test-Like $f.Name $NeverFiles)) { $neverFileItems += $f.FullName.Substring($src.Length + 1).Replace('\', '/'); continue }
             $files += [pscustomobject]@{ Rel = $f.FullName.Substring($src.Length + 1).Replace('\', '/'); File = $f; Component = $owner.Id }
         }
         # 隠しファイルとWindowsが作るファイル（desktop.iniなど）は配らない。黙って外すと気づけないので、件数を出す

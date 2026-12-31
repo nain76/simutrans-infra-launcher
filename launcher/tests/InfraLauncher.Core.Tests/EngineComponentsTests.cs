@@ -379,6 +379,28 @@ public sealed class EngineComponentsTests : IDisposable
         await Assert.ThrowsAsync<SyncException>(() => _service.SyncServerAsync(server, new LauncherSettings()));
     }
 
+    [Theory]
+    [InlineData("panel/core.js", "extra", true)]
+    [InlineData("panel/sub/a.js", "extra", true)]
+    [InlineData("core.js", "extra", false)]
+    [InlineData("panel/a.js", "core", false)]
+    [InlineData("panel/a.ps1", "extra", false)]
+    [InlineData("panel/a.jse", "extra", false)]
+    public async Task AllowsScriptsOnlyInsideServerExtraFolders(string path, string component, bool allowed)
+    {
+        var server = PublishWith([.. Components, new IndexComponent { Id = "extra", Name = "サーバーが追加したもの", Recommended = true }],
+            ("sim.exe", "exe", "core"), (path, "js", component));
+        if (allowed)
+        {
+            await _service.SyncServerAsync(server, new LauncherSettings());
+            Assert.True(File.Exists(Path.Combine(_layout.EngineDir("s"), path)));
+        }
+        else
+        {
+            await Assert.ThrowsAsync<SyncException>(() => _service.SyncServerAsync(server, new LauncherSettings()));
+        }
+    }
+
     [Fact]
     public async Task AllowsTopLevelDll()
     {

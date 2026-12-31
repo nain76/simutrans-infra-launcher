@@ -14,7 +14,7 @@ Simutransのマルチプレイ用ランチャー（友人のPC向け）と、配
 - Simutrans本体のコードは変更しない。このツールは外から本体を起動するだけ。
 - 安全でない機能は入れない。迷ったら安全なほうを選ぶ。
 - IISは読み出し（GET・HEAD）以外をすべて断る。プログラムを動かす仕組みは入れない。
-- nettool、バッチファイル、スクリプト、ほかのexe、セーブデータ、パスワードのハッシュは絶対に配らない。
+- nettool、バッチファイル、スクリプト、ほかのexe、セーブデータ、パスワードのハッシュは絶対に配らない。例外は、管理者が「追加で配るもの」で選んだフォルダの中の .js だけ（信号連動盤の画面がブラウザで動かすため。2026-12-31にユーザーが決めた）。本体フォルダの直下の .js や、ほかの種類のスクリプトは配らない。ランチャーも、部品 extra のフォルダの中の .js だけ受け取る。
 - ユーザーが確かめないまま知らないexeを実行することがないようにする（特に初回インストール）。本体は署名を確かめたサーバーリストからだけ入れ、初回起動時に配布元とSHA256を見せて承認してもらう。
 - 接続先のIPやドメインを画面で目立たせない（配信や画面共有で見えるため）。ランチャーの一覧ではふだん隠し、「表示」「コピー」で扱う。
 - サーバー側は、今動いている環境を崩さないことを優先する。書き換えはPowerShellのスクリプトに任せ、サーバー管理ツール（GUI）はスクリプトを呼ぶだけにする。以前の版で構築した環境（manifest.json の名前など）もそのまま動くようにする。
@@ -93,7 +93,7 @@ dotnet publish src/InfraLauncher.App -c Release -r win-x64 --self-contained \
   -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=true -p:DebugType=none -o publish
 ```
 
-- テストは136件。PowerShellのスクリプトはLinuxのpwshで構文と一部の動作を確かめられる。署名の鍵はDPAPIを使うので、Linuxでは環境変数 `INFRA_SIGNING_INSECURE_TEST=1` を付けて試す（テスト専用）。
+- テストは144件。PowerShellのスクリプトはLinuxのpwshで構文と一部の動作を確かめられる。署名の鍵はDPAPIを使うので、Linuxでは環境変数 `INFRA_SIGNING_INSECURE_TEST=1` を付けて試す（テスト専用）。
 - 配るzipは2つに分けている（アップロードの上限30MiBを超えるため）。`simutrans_Launcher.zip` はランチャーのexeと遊ぶ人向けの説明、`simutrans_ServerTools.zip` は server-setup 一式（管理ツールのexeを含む）と管理者向けの説明と manifest。
 - zipはPythonの zipfile で作り、日本語のファイル名にUTF-8のフラグ（0x800）を立てる。付けないとWindowsで文字化けする。手順は `dist/build-zips.py`（`python3 -I dist/build-zips.py <exeのフォルダ> <出力先>`）。zipに入れる「はじめにお読みください.md」は `dist/readme-*.md`。
 

@@ -242,7 +242,8 @@ public sealed partial class ManifestClient(HttpClient http)
             var ext = Path.GetExtension(f.Path);
             var allowedExecutable = engineExe is not null
                 && (string.Equals(f.Path, engineExe, StringComparison.OrdinalIgnoreCase)
-                    || ext.Equals(".dll", StringComparison.OrdinalIgnoreCase) && !f.Path.Contains('/'));
+                    || ext.Equals(".dll", StringComparison.OrdinalIgnoreCase) && !f.Path.Contains('/')
+                    || IsExtraScript(f, ext));
             Require(allowedExecutable || !BlockedExtensions.Contains(ext), $"{kind}のファイル一覧に実行ファイルなどが含まれています: {f.Path}");
             Require(files.Add(f.Path), $"{kind}のファイル一覧でパスが重複しています: {f.Path}");
             Require(f.Size >= 0, $"{kind}のファイル一覧のサイズが不正です: {f.Path}");
@@ -258,6 +259,14 @@ public sealed partial class ManifestClient(HttpClient http)
         Require(engineExe is null || files.Contains(engineExe), $"{kind}のファイル一覧に実行ファイル{engineExe}がありません");
         return index;
     }
+
+    /// <summary>
+    /// 本体の、サーバーが追加したもの（extra）のフォルダの中にある .js（信号連動盤の画面など）。
+    /// 管理者が「追加で配るもの」で選んだフォルダの中だけ通し、本体フォルダの直下やほかの種類のスクリプトは止める。
+    /// 本体のexeと同じく、署名したサーバーリストからSHA256でつながっている。
+    /// </summary>
+    private static bool IsExtraScript(PaksetFile f, string ext) =>
+        ext.Equals(".js", StringComparison.OrdinalIgnoreCase) && f.Path.Contains('/') && f.Component == ComponentSelection.ExtraId;
 
     /// <summary>
     /// paksetに入っていてはいけない、OSがそのまま実行できる種類のファイル。
