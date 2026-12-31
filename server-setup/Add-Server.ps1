@@ -106,12 +106,18 @@ if ($PaksetFolder -notmatch '^[A-Za-z0-9_.+-]+$') {
 
 # ---サーバーのid ---
 $ids = @($servers | ForEach-Object { $_.id })
+# 公開の設定に残っているid（サーバーリストを作り直す前の登録など）とも重ならないようにする。
+# 重なると、新しいサーバーが以前のサーバーのpaksetの登録にも入り、そのpaksetで上書きされる
+$settingIds = @($settings.paksets | ForEach-Object { $_.server_ids } | Where-Object { $_ })
 if (-not $ServerId) {
     $n = $servers.Count + 1
     $ServerId = if ($n -eq 1) { 'friends-a' } else { "server$n" }
-    while ($ids -contains $ServerId) { $n++; $ServerId = "server$n" }
+    while ($ids -contains $ServerId -or $settingIds -contains $ServerId) { $n++; $ServerId = "server$n" }
 }
 if ($ids -contains $ServerId) { throw "id '$ServerId' のサーバーはすでにあります" }
+if ($settingIds -contains $ServerId) {
+    throw "id '$ServerId' は公開の設定（publish-settings.json）の以前の登録に残っています。別のidを指定するか、publish-settings.json からその登録を消してください"
+}
 
 # ---サーバーリストに足す---
 $entry = [ordered]@{
