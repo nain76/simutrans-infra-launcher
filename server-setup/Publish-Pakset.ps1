@@ -205,16 +205,17 @@ if ($files.Count -eq 0) {
 }
 
 # --- 2. 変わったファイルだけコピーする---
+# 変数名に $target は使わない（PowerShellは大文字と小文字を区別しないので、引数 -Target の ValidateSet で止まる）
 $copied = 0
 foreach ($f in $files) {
-    $target = Join-Path $dst ($f.Rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
-    $existing = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+    $destFile = Join-Path $dst ($f.Rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+    $existing = Get-Item -LiteralPath $destFile -Force -ErrorAction SilentlyContinue
     if ($existing -and $existing.Length -eq $f.Source.Length -and $existing.LastWriteTimeUtc -eq $f.Source.LastWriteTimeUtc) {
         continue
     }
-    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
-    Copy-Item -LiteralPath $f.Source.FullName -Destination $target -Force
-    (Get-Item -LiteralPath $target -Force).LastWriteTimeUtc = $f.Source.LastWriteTimeUtc
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destFile) | Out-Null
+    Copy-Item -LiteralPath $f.Source.FullName -Destination $destFile -Force
+    (Get-Item -LiteralPath $destFile -Force).LastWriteTimeUtc = $f.Source.LastWriteTimeUtc
     $copied++
 }
 
@@ -222,8 +223,8 @@ foreach ($f in $files) {
 $entries = @()
 $total = [long]0
 foreach ($f in $files) {
-    $target = Join-Path $dst ($f.Rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
-    $entries += [ordered]@{ path = $f.Rel; size = [long]$f.Source.Length; sha256 = (Get-Sha256 $target) }
+    $destFile = Join-Path $dst ($f.Rel.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+    $entries += [ordered]@{ path = $f.Rel; size = [long]$f.Source.Length; sha256 = (Get-Sha256 $destFile) }
     $total += $f.Source.Length
 }
 $indexPath = Join-Path $dst 'index.json'
