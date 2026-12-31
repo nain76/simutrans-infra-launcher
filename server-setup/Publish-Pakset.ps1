@@ -85,9 +85,27 @@ if (-not $Source -and -not $Destination) {
     $serverName = @{}
     foreach ($s in $servers) { $serverName[$s.id] = $s.name }
     function Format-Servers([string[]] $ids) { return (@($ids | ForEach-Object { if ($serverName.ContainsKey($_)) { "$($serverName[$_])（$_）" } else { $_ } }) -join '、') }
+    # 公開の設定にあっても、サーバーリストにないid（途中で止まった構築の残りなど）は飛ばす。設定ファイルは書き換えない
+    $missingIds = @($settings.paksets | ForEach-Object { $_.server_ids } | Where-Object { -not $serverName.ContainsKey($_) } | Sort-Object -Unique)
+    if ($missingIds.Count -gt 0) {
+        Write-Warning ("公開の設定（publish-settings.json）にあるのにサーバーリストにないサーバーを飛ばします（{0}）。途中で止まったサーバーの追加の残りなどです" -f ($missingIds -join '、'))
+    }
+    function Get-ListedIds($ids) { return , @($ids | Where-Object { $serverName.ContainsKey($_) }) }
+    # 1つのサーバーが2つのpaksetの登録に入っていると、あとから公開したほうでサーバーのpaksetが上書きされる。
+    # どちらが正しいかは決められないので、何も公開せずに止める
+    $doubled = @($settings.paksets | ForEach-Object { Get-ListedIds $_.server_ids } | ForEach-Object { $_ } | Group-Object | Where-Object { $_.Count -gt 1 })
+    if ($doubled.Count -gt 0) {
+        foreach ($d in $doubled) {
+            $current = @($servers | Where-Object { $_.id -eq $d.Name })[0]
+            $now = if ($current -and $current.PSObject.Properties['pakset'] -and $current.pakset.PSObject.Properties['index_url']) { $current.pakset.index_url } else { '（まだ公開していない）' }
+            Write-Warning ("サーバー {0} が、次の複数のpaksetの登録に入っています（今サーバーリストで使っているもの: {1}）" -f (Format-Servers @($d.Name)), $now)
+            foreach ($p in @($settings.paksets | Where-Object { $_.server_ids -contains $d.Name })) { Write-Warning "  pakset: $($p.pakset_source) → 公開フォルダ: $($p.destination)" }
+        }
+        throw 'サーバーのpaksetを上書きしないよう、何も公開せずに止めました。publish-settings.json の paksets で、間違っているほうの server_ids からそのサーバーのidを消してから、もう一度実行してください'
+    }
 
     # 画面から引数なしで実行したときは、公開し直すサーバーと、何を公開し直すかを聞く
-    $registered = @($settings.paksets | ForEach-Object { $_.server_ids } | Sort-Object -Unique)
+    $registered = @($settings.paksets | ForEach-Object { $_.server_ids } | Where-Object { $serverName.ContainsKey($_) } | Sort-Object -Unique)
     $ask = -not $PSBoundParameters.ContainsKey('ServerId') -and -not $PSBoundParameters.ContainsKey('Target') -and [Environment]::UserInteractive
     if ($ask -and $registered.Count -gt 1) {
         Write-Step '公開し直すサーバーを選んでください'
@@ -120,8 +138,10 @@ if (-not $Source -and -not $Destination) {
 
     if ($Target -ne 'Engine') {
         foreach ($p in $selected) {
-            Write-Step "$($p.pakset_source)を公開します（サーバー: $(Format-Servers $p.server_ids)）"
-            & $PSCommandPath -Source $p.pakset_source -Destination $p.destination -Manifest $settings.manifest -ServerId $p.server_ids -Version $Version
+            $ids = Get-ListedIds $p.server_ids
+            if ($ids.Count -eq 0) { continue }
+            Write-Step "$($p.pakset_source)を公開します（サーバー: $(Format-Servers $ids)）"
+            & $PSCommandPath -Source $p.pakset_source -Destination $p.destination -Manifest $settings.manifest -ServerId $ids -Version $Version
         }
     }
     if ($Target -eq 'Pakset') { return }
@@ -156,7 +176,8 @@ if (-not $Source -and -not $Destination) {
     $engines = @($selected | Where-Object { $_.engine_source -and $_.engine_source -ne 'none' } | ForEach-Object { $_.engine_source } | Sort-Object -Unique)
     foreach ($group in @($settings.paksets | Where-Object { $engines -contains $_.engine_source } | Group-Object { $_.engine_source })) {
         # 同じ本体を使うサーバーは、選んでいなくてもまとめて書き換える（配るファイルが同じため）
-        $ids = @($group.Group | ForEach-Object { $_.server_ids })
+        $ids = Get-ListedIds @($group.Group | ForEach-Object { $_.server_ids })
+        if ($ids.Count -eq 0) { continue }
         Write-Step "simutrans本体 $($group.Name)を公開します（サーバー: $(Format-Servers $ids)）"
         & (Join-Path $PSScriptRoot 'Publish-Engine.ps1') -Source $group.Name -Destination $engineDest -Manifest $settings.manifest -ServerId $ids
     }
